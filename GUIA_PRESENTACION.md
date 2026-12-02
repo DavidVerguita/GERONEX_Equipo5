@@ -168,14 +168,20 @@ máquina virtual de Azure usando Tomcat (modo tomcat), con el script azure\subir
   -Servidor tomcat -Ip <IP de mi VM> -Usuario <mi usuario de la VM> -Llave "<ruta de mi llave .pem>"
 Mi VM es Ubuntu <22.04/24.04> y ya tiene abiertos los puertos 22 y 80.
 Si falta Maven, instálalo con winget (Apache.Maven); Java 21+ puede ser el de Android Studio.
-Si falta Node.js (solo se usa para las pruebas), instálalo con winget (OpenJS.NodeJS.LTS).
-Cuando la contraseña de MySQL se pida, déjame escribirla a mí. Al terminar, corre
-pruebas\prueba_api.mjs y pruebas\poblar_demo.mjs contra http://<IP de mi VM>/api
-y dime qué salió. No modifiques el código del proyecto sin preguntarme.
+Cuando la contraseña de MySQL se pida, déjame escribirla a mí.
+No tengo Node.js: NO corras los archivos .mjs de pruebas ni instales Node.
+Para comprobar que quedó bien usa curl.exe (viene con Windows):
+  curl.exe http://<IP de mi VM>/api/salud            -> debe decir "estado":"OK"
+  curl.exe http://<IP de mi VM>/api/categorias       -> debe listar HOTEL, VUELO, TRANSPORTE y PAQUETE
+  curl.exe -I http://<IP de mi VM>/                  -> debe responder 200 (la página web)
+Dime qué salió. No modifiques el código del proyecto sin preguntarme.
 ```
 
-Qué necesita tener él: Git, PowerShell (viene con Windows), su llave `.pem`, Node.js (para las pruebas)
-y Java 21+ (el de Android Studio sirve). Maven lo puede instalar su Claude.
+Qué necesita tener él: Git, PowerShell (viene con Windows), su llave `.pem` y Java 21+ (el de Android
+Studio sirve). Maven lo puede instalar su Claude. **No necesita Node.js.**
+
+Después, para que su VM tenga viajes de ejemplo como la de David, **David** lo corre desde su laptop
+(que sí tiene Node): `$env:GERONEX_API="http://<IP de su VM>/api"; node poblar_demo.mjs` en la carpeta `pruebas`.
 
 Qué decir en la presentación: "Desplegamos el mismo sistema de dos formas: con **nginx como proxy inverso**
 delante del JAR de Spring Boot (Tomcat embebido), y como **WAR en un Tomcat 11 independiente**. Las dos
