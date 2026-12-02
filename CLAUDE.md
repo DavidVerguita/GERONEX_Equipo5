@@ -122,6 +122,13 @@ Las respuestas de solicitud traen sus `cotizaciones[]` con `detalles[]`, y si ha
 - Web y Android sin emojis y con menos redondeo (pedido del usuario: "que no parezca hecha con IA"). Ya no existe `ICONO_CATEGORIA` (web) ni `Formato.iconoCategoria` (Android).
 - Presentación v2 (27 diapositivas, 3 partes, transiciones) y `docs/Guia_del_Equipo_GERONEX.docx` (guía fácil + guion). Los generadores viven en el scratchpad de Claude, no en el repo.
 
+### Actualización del 1 de diciembre (noche antes de la presentación final del 2 dic)
+- Responsable de proveedores: API `/api/gestion/**` (proveedores, servicios, cupo; `PUT /gestion/servicios/{id}/imagen` con la foto como cuerpo) y `GET /api/servicios/{id}/imagen` público. Tabla nueva `imagen_servicio` (db/06). Web `proveedores.html`; Android `ProveedoresActivity` y `ServicioFormActivity`. Cuenta de demo `proveedor1`.
+- Catálogo mundial (db/07, generado con `db/generador_catalogo`): 79 destinos, 908 servicios (ids 1001+), proveedores 101+, ilustraciones `img/destinos/<slug>.svg` y `dest_<slug>.xml`.
+- Android abre en `MainActivity` como invitado; espacio de trabajo por rol (`SolicitudesActivity`, `CotizarActivity`, `ValidarReservacionesActivity`, `AdminActivity` y las de proveedores); servidor editable desde el login (`Config.baseUrl`). **Compilado, no probado en dispositivo.**
+- Tomcat: `mvn -Ptomcat package` → `geronex.war` (con la web adentro); `subir_a_azure.ps1 -Servidor tomcat`. **No probado en una VM.**
+- VM de Azure en hora de México. Datos de demo con `pruebas/poblar_demo.mjs` (ya corrido en Azure). Guía: `GUIA_PRESENTACION.md`.
+
 ## 8. Lo que sigue
 1. Reiniciar el backend en IntelliJ y probar la app en el teléfono (adb reverse) con el guion de GUIA_DEMO.md.
 2. Prueba cruzada: una cuenta creada en la web se usa en Android y al revés.
