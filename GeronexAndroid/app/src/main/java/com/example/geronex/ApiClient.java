@@ -54,7 +54,7 @@ public final class ApiClient {
     }
 
     private static final String MENSAJE_RED =
-            "No se pudo conectar con el servidor. Revisa que el backend esté encendido y el teléfono conectado.";
+            "No se pudo conectar con el servidor. Revisa que el backend esté encendido y la dirección del servidor (pantalla de inicio de sesión).";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
     private static final OkHttpClient CLIENTE = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
@@ -104,20 +104,51 @@ public final class ApiClient {
                 respuesta::onError);
     }
 
+    /** Sube una foto JPEG (PUT con el archivo como cuerpo). Responde como llamar(). */
+    public static void subirImagen(Context contexto, String ruta, byte[] jpeg, Respuesta respuesta) {
+        ejecutar(contexto, "PUT", ruta, RequestBody.create(jpeg, MediaType.get("image/jpeg")),
+                (estado, texto) -> {
+                    JSONObject json = null;
+                    try {
+                        json = new JSONObject(texto);
+                    } catch (Exception ignorada) {
+                        // sin datos
+                    }
+                    respuesta.onExito(json);
+                },
+                respuesta::onError);
+    }
+
+    /** Cliente HTTP compartido (tambien lo usa Imagenes para descargar fotos). */
+    static OkHttpClient cliente() {
+        return CLIENTE;
+    }
+
     /** Hace la peticion y llama a exito o fallo en el hilo principal. */
     private static void ejecutar(Context contexto, String metodo, String ruta,
                                  JSONObject cuerpo, Exito exito, Fallo fallo) {
+        RequestBody cuerpoHttp = null;
+        if (!metodo.equals("GET")) {
+            cuerpoHttp = RequestBody.create(cuerpo != null ? cuerpo.toString() : "", JSON);
+        }
+        ejecutar(contexto, metodo, ruta, cuerpoHttp, exito, fallo);
+    }
+
+    private static void ejecutar(Context contexto, String metodo, String ruta,
+                                 RequestBody cuerpoHttp, Exito exito, Fallo fallo) {
         Context app = contexto.getApplicationContext();
         // Las rutas /auth/* son publicas: mandar un token viejo ahi haria que el servidor las rechace
         String token = ruta.startsWith("/auth/") ? null : SesionStore.obtenerToken(app);
 
-        Request.Builder pedido = new Request.Builder().url(Config.BASE_URL + ruta);
+        Request.Builder pedido;
+        try {
+            pedido = new Request.Builder().url(Config.baseUrl(app) + ruta);
+        } catch (IllegalArgumentException e) { // direccion del servidor mal escrita
+            PRINCIPAL.post(() -> fallo.con(0, "La dirección del servidor no es válida: " + Config.baseUrl(app)));
+            return;
+        }
         if (token != null) {
             pedido.header("Authorization", "Bearer " + token);
-        }
-        RequestBody cuerpoHttp = null;
-        if (!metodo.equals("GET")) {
-            cuerpoHttp = RequestBody.create(cuerpo != null ? cuerpo.toString() : "", JSON);
         }
         pedido.method(metodo, cuerpoHttp);
 

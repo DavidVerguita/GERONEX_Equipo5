@@ -148,6 +148,33 @@
                 android:textColor="@color/rojo"
                 android:textSize="14sp"
                 android:textStyle="bold"/>
+
+            <!-- Modo invitado: ver el catalogo sin cuenta -->
+            <TextView
+                android:id="@+id/btnInvitado"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_boton_claro"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Explorar sin cuenta"
+                android:textColor="@color/azul_marino"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <!-- Direccion del backend (laptop, emulador o VM): se puede cambiar sin recompilar -->
+            <TextView
+                android:id="@+id/tvServidor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp"
+                android:textColor="@color/gris"
+                android:textSize="12sp"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

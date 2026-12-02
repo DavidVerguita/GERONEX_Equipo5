@@ -55,14 +55,10 @@ public class CatalogoActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (!SesionStore.haySesion(this)) {
-            irALogin();
-            return;
-        }
         setContentView(R.layout.activity_catalogo);
         configurarEncabezado("Catálogo");
-        JSONObject u = SesionStore.obtenerUsuario(this);
-        esCliente = u != null && "CLIENTE".equals(u.optString("rol"));
+        // El catalogo es publico. Pueden solicitar los clientes y los invitados (a estos se les pide iniciar sesion).
+        esCliente = rol().isEmpty() || esRol("CLIENTE");
 
         etBuscar = findViewById(R.id.etBuscar);
         spDestino = findViewById(R.id.spDestino);
@@ -183,7 +179,14 @@ public class CatalogoActivity extends BaseActivity {
         return lista;
     }
 
+    private int mostrar = 30; // el catalogo tiene cientos de servicios: se muestran de 30 en 30
+
     private void pintar() {
+        mostrar = 30;
+        pintarLista();
+    }
+
+    private void pintarLista() {
         if (contServicios == null) return;
         List<JSONObject> lista = filtrados();
         tvContador.setText(lista.size() + " de " + catalogo.size());
@@ -198,11 +201,11 @@ public class CatalogoActivity extends BaseActivity {
         }
         tvMensaje.setVisibility(View.GONE);
         LayoutInflater inflador = LayoutInflater.from(this);
-        for (JSONObject s : lista) {
+        for (JSONObject s : lista.subList(0, Math.min(mostrar, lista.size()))) {
             View t = inflador.inflate(R.layout.item_servicio, contServicios, false);
             String destino = s.optString("destino");
             int cupo = s.optInt("cupoDisponible");
-            imagenDestino(t.findViewById(R.id.ivImagen), destino);
+            fotoServicio(t.findViewById(R.id.ivImagen), s);
             TextView tvCategoria = t.findViewById(R.id.tvCategoria);
             tvCategoria.setText(s.optString("categoria"));
             tvCategoria.setBackground(fondo(R.color.azul_marino, 20));
@@ -230,12 +233,22 @@ public class CatalogoActivity extends BaseActivity {
             t.setOnClickListener(v -> detalle(s));
             contServicios.addView(t);
         }
+        if (lista.size() > mostrar) {
+            LinearLayout fila = new LinearLayout(this);
+            fila.setGravity(android.view.Gravity.CENTER);
+            fila.setPadding(0, dp(12), 0, dp(12));
+            contServicios.addView(fila);
+            boton(fila, "Ver más (" + (lista.size() - mostrar) + " restantes)", R.drawable.bg_boton_azul, v -> {
+                mostrar += 30;
+                pintarLista();
+            });
+        }
     }
 
     private void detalle(JSONObject s) {
         View vista = LayoutInflater.from(this).inflate(R.layout.dialogo_servicio, null);
         String destino = s.optString("destino");
-        imagenDestino(vista.findViewById(R.id.ivImagen), destino);
+        fotoServicio(vista.findViewById(R.id.ivImagen), s);
         ((TextView) vista.findViewById(R.id.tvNombre)).setText(s.optString("nombre"));
         String descripcion = Formato.texto(s, "descripcion");
         ((TextView) vista.findViewById(R.id.tvDescripcion)).setText(descripcion.isEmpty() ? "Sin descripción." : descripcion);
@@ -257,6 +270,11 @@ public class CatalogoActivity extends BaseActivity {
     }
 
     private void solicitar(String destino) {
+        if (rol().isEmpty()) {
+            confirmar("Inicia sesión", "Para pedir un viaje a " + destino + " necesitas una cuenta. Es gratis.", "Iniciar sesión",
+                    () -> startActivity(new Intent(this, LoginActivity.class)));
+            return;
+        }
         Intent i = new Intent(this, NuevaSolicitudActivity.class);
         i.putExtra(NuevaSolicitudActivity.EXTRA_DESTINO, destino);
         startActivity(i);

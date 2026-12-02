@@ -30,7 +30,8 @@ public class ComprobanteActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (!exigirCliente()) return;
+        // El cliente ve el suyo; los empleados que validan o consultan tambien pueden abrirlo
+        if (!exigirRol("CLIENTE", "RESPONSABLE_RESERVACIONES", "SUPERVISOR", "ADMINISTRADOR", "AUDITOR", "AGENTE")) return;
         setContentView(R.layout.activity_comprobante);
         configurarEncabezado("Comprobante");
         idReservacion = getIntent().getIntExtra(EXTRA_ID, -1);
@@ -171,7 +172,7 @@ public class ComprobanteActivity extends BaseActivity {
         } else {
             regla.setVisibility(View.GONE);
         }
-        btnCancelar.setVisibility(r.optBoolean("puedeCancelar") ? View.VISIBLE : View.GONE);
+        btnCancelar.setVisibility(r.optBoolean("puedeCancelar") && esRol("CLIENTE") ? View.VISIBLE : View.GONE);
         ocupado(btnCancelar, false);
     }
 

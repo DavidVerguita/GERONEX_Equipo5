@@ -69,22 +69,41 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     // ------------------------------------------------------------------ sesion
 
-    /**
-     * Las pantallas del negocio son solo para clientes (los empleados usan la web).
-     * Regresa false si no hay sesion o la cuenta no es de cliente; en ese caso ya se redirigio.
-     */
+    /** Pantallas del cliente. */
     protected boolean exigirCliente() {
+        return exigirRol("CLIENTE");
+    }
+
+    /**
+     * Protege una pantalla igual que requerirRol() en la web: sin sesion manda al login;
+     * con un rol que no esta en la lista avisa y cierra. Regresa false si ya se redirigio.
+     */
+    protected boolean exigirRol(String... roles) {
         if (!SesionStore.haySesion(this)) {
-            irALogin();
-            return false;
-        }
-        JSONObject u = SesionStore.obtenerUsuario(this);
-        if (u == null || !"CLIENTE".equals(u.optString("rol"))) {
-            Toast.makeText(this, "Esta sección es para clientes. Los empleados usan la página web.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Inicia sesión para continuar.", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, LoginActivity.class));
             finish();
             return false;
         }
-        return true;
+        String rol = rol();
+        for (String r : roles) {
+            if (r.equals(rol)) return true;
+        }
+        Toast.makeText(this, "Tu cuenta (" + Formato.nombreRol(rol) + ") no tiene acceso a esta sección.", Toast.LENGTH_LONG).show();
+        finish();
+        return false;
+    }
+
+    /** Rol de la sesion actual, o "" si no hay sesion (invitado). */
+    protected String rol() {
+        JSONObject u = SesionStore.obtenerUsuario(this);
+        return u == null || !SesionStore.haySesion(this) ? "" : u.optString("rol", "");
+    }
+
+    protected boolean esRol(String... roles) {
+        String r = rol();
+        for (String x : roles) if (x.equals(r)) return true;
+        return false;
     }
 
     protected void irALogin() {
@@ -190,9 +209,156 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     /** Imagen del destino con esquinas redondeadas. */
     protected void imagenDestino(ImageView iv, String destino) {
-        iv.setImageResource(Destinos.imagen(destino));
+        iv.setImageResource(Destinos.imagen(this, destino));
         iv.setBackgroundResource(R.drawable.bg_imagen);
         iv.setClipToOutline(true);
+    }
+
+    /** Foto del servicio si el responsable de proveedores subio una; si no, la ilustracion del destino. */
+    protected void fotoServicio(ImageView iv, JSONObject servicio) {
+        imagenDestino(iv, servicio.optString("destino"));
+        Imagenes.mostrar(iv, Formato.texto(servicio, "imagen"), servicio.optString("destino"));
+    }
+
+    // ------------------------------------------------------------------ piezas para pantallas de lista
+
+    /** Tarjeta blanca (como .panel de la web) que se agrega a un contenedor vertical. */
+    protected LinearLayout tarjeta(LinearLayout contenedor) {
+        LinearLayout t = new LinearLayout(this);
+        t.setOrientation(LinearLayout.VERTICAL);
+        t.setBackgroundResource(R.drawable.bg_card);
+        t.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(10);
+        t.setLayoutParams(lp);
+        contenedor.addView(t);
+        return t;
+    }
+
+    /** Texto dentro de una tarjeta. estilo: 0 normal, 1 titulo, 2 secundario (gris). */
+    protected TextView texto(LinearLayout padre, String valor, int estilo) {
+        TextView tv = new TextView(this);
+        tv.setText(valor);
+        tv.setTextSize(estilo == 1 ? 17 : estilo == 2 ? 13 : 14);
+        tv.setTextColor(getColor(estilo == 2 ? R.color.gris : R.color.azul_marino));
+        if (estilo == 1) tv.setTypeface(tv.getTypeface(), android.graphics.Typeface.BOLD);
+        tv.setPadding(0, dp(2), 0, dp(2));
+        padre.addView(tv);
+        return tv;
+    }
+
+    /** Titulo a la izquierda y etiqueta de estatus a la derecha. */
+    protected void tituloConEstatus(LinearLayout padre, String titulo, String estatus) {
+        LinearLayout fila = new LinearLayout(this);
+        fila.setOrientation(LinearLayout.HORIZONTAL);
+        fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        TextView t = new TextView(this);
+        t.setText(titulo);
+        t.setTextSize(17);
+        t.setTextColor(getColor(R.color.azul_marino));
+        t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
+        t.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        fila.addView(t);
+        if (estatus != null) {
+            TextView b = new TextView(this);
+            badge(b, estatus);
+            fila.addView(b);
+        }
+        padre.addView(fila);
+    }
+
+    /** Fila de botones al pie de una tarjeta. */
+    protected LinearLayout filaBotones(LinearLayout padre) {
+        LinearLayout fila = new LinearLayout(this);
+        fila.setOrientation(LinearLayout.HORIZONTAL);
+        fila.setGravity(android.view.Gravity.END);
+        fila.setPadding(0, dp(8), 0, 0);
+        padre.addView(fila);
+        return fila;
+    }
+
+    /** Boton chico. fondoRes: bg_boton_verde, bg_boton_rojo, bg_boton_azul, bg_boton_claro... */
+    protected TextView boton(LinearLayout fila, String texto, int fondoRes, View.OnClickListener accion) {
+        TextView b = new TextView(this);
+        b.setText(texto);
+        b.setTextSize(14);
+        b.setTypeface(b.getTypeface(), android.graphics.Typeface.BOLD);
+        b.setTextColor(getColor(fondoRes == R.drawable.bg_boton_claro || fondoRes == R.drawable.bg_boton_naranja ? R.color.azul_marino : R.color.white));
+        b.setBackgroundResource(fondoRes);
+        b.setGravity(android.view.Gravity.CENTER);
+        b.setPadding(dp(14), dp(9), dp(14), dp(9));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMarginStart(dp(8));
+        b.setLayoutParams(lp);
+        b.setClickable(true);
+        b.setFocusable(true);
+        b.setOnClickListener(accion);
+        fila.addView(b);
+        return b;
+    }
+
+    /** Tarjetas de resumen (numero grande + texto), como htmlResumen() en la web. datos: {valor, texto} */
+    protected void resumen(LinearLayout contenedor, String[][] datos) {
+        contenedor.removeAllViews();
+        LinearLayout fila = null;
+        for (int i = 0; i < datos.length; i++) {
+            if (i % 2 == 0) {
+                fila = new LinearLayout(this);
+                fila.setOrientation(LinearLayout.HORIZONTAL);
+                contenedor.addView(fila);
+            }
+            LinearLayout k = new LinearLayout(this);
+            k.setOrientation(LinearLayout.VERTICAL);
+            k.setBackgroundResource(R.drawable.bg_card);
+            k.setPadding(dp(12), dp(10), dp(12), dp(10));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.setMargins(i % 2 == 0 ? 0 : dp(5), dp(8), i % 2 == 0 ? dp(5) : 0, 0);
+            k.setLayoutParams(lp);
+            TextView n = new TextView(this);
+            n.setText(datos[i][0]);
+            n.setTextSize(22);
+            n.setTypeface(n.getTypeface(), android.graphics.Typeface.BOLD);
+            n.setTextColor(getColor(i % 4 == 0 ? R.color.azul_marino : i % 4 == 1 ? R.color.naranja : i % 4 == 2 ? R.color.verde : R.color.rojo));
+            k.addView(n);
+            TextView t = new TextView(this);
+            t.setText(datos[i][1]);
+            t.setTextSize(12);
+            t.setTextColor(getColor(R.color.gris));
+            k.addView(t);
+            fila.addView(k);
+        }
+    }
+
+    /** Aviso gris cuando una lista queda vacia. */
+    protected void vacio(LinearLayout contenedor, String texto) {
+        TextView tv = new TextView(this);
+        tv.setText(texto);
+        tv.setTextColor(getColor(R.color.gris));
+        tv.setGravity(android.view.Gravity.CENTER);
+        tv.setPadding(dp(16), dp(28), dp(16), dp(28));
+        tv.setBackground(fondo(R.color.white, 12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        tv.setLayoutParams(lp);
+        contenedor.addView(tv);
+    }
+
+    /** Llama a alCambiar cada vez que se escribe en el buscador. */
+    protected void alEscribir(android.widget.EditText et, Runnable alCambiar) {
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                alCambiar.run();
+            }
+        });
     }
 
     /** Fila "etiqueta: valor" para fichas de datos. */

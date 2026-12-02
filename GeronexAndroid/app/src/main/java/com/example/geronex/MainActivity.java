@@ -19,13 +19,17 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Inicio. Para el CLIENTE: resumen de sus viajes, accesos a cada seccion, buscador y destinos populares.
- * Para cualquier otro rol: aviso de que la app es para clientes (los empleados usan la web).
+ * Inicio (pantalla con la que abre la app).
+ * - Invitado (sin sesion): explora destinos y catalogo; para pedir un viaje se le pide iniciar sesion.
+ * - CLIENTE: resumen de sus viajes, accesos a cada seccion, buscador y destinos populares.
+ * - Empleados: su espacio de trabajo con las mismas bandejas que la web, segun el rol.
  */
 public class MainActivity extends BaseActivity {
 
     private String usuario;
-    private boolean esCliente;
+    private boolean esCliente, invitado;
+    private String rolActual = "";
+    private LinearLayout contTrabajo;
     private TextView tvKpiCurso, tvKpiResponder, tvKpiConfirmadas, tvAvisoCotizacion, tvMsgDestinos;
     private LinearLayout contDestinos;
     private boolean destinosCargados = false;
@@ -34,19 +38,16 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         JSONObject cuenta = SesionStore.obtenerUsuario(this);
-        if (cuenta == null || !SesionStore.haySesion(this)) { // sin sesion: volver al login
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-            return;
-        }
+        invitado = cuenta == null || !SesionStore.haySesion(this);
         setContentView(R.layout.activity_main);
 
-        usuario = cuenta.optString("nombreUsuario", "");
-        String nombre = Formato.texto(cuenta, "nombre");
-        String rol = cuenta.optString("rol", "");
+        usuario = invitado ? "" : cuenta.optString("nombreUsuario", "");
+        String nombre = invitado ? "" : Formato.texto(cuenta, "nombre");
+        String rol = invitado ? "" : cuenta.optString("rol", "");
+        rolActual = rol;
         esCliente = "CLIENTE".equals(rol);
 
-        ((TextView) findViewById(R.id.tvBienvenida)).setText("Hola, " + (nombre.isEmpty() ? usuario : nombre));
+        ((TextView) findViewById(R.id.tvBienvenida)).setText(invitado ? "Hola, viajero" : "Hola, " + (nombre.isEmpty() ? usuario : nombre));
         tvKpiCurso = findViewById(R.id.tvKpiCurso);
         tvKpiResponder = findViewById(R.id.tvKpiResponder);
         tvKpiConfirmadas = findViewById(R.id.tvKpiConfirmadas);
@@ -54,13 +55,22 @@ public class MainActivity extends BaseActivity {
         tvMsgDestinos = findViewById(R.id.tvMsgDestinos);
         contDestinos = findViewById(R.id.contDestinos);
 
-        if (!esCliente) {
+        if (invitado) {
+            // Explora sin cuenta: se ocultan los numeros de "mis viajes" y el boton de cuenta lleva al login
+            ((View) findViewById(R.id.kpiCurso).getParent()).setVisibility(View.GONE);
+            ((TextView) findViewById(R.id.tvSubtitulo)).setText("Explora destinos y servicios. Para pedir un viaje, inicia sesión o crea tu cuenta.");
+            ((TextView) findViewById(R.id.btnCuenta)).setText("Entrar");
+        } else if (!esCliente) {
             findViewById(R.id.panelCliente).setVisibility(View.GONE);
-            findViewById(R.id.cardEmpleado).setVisibility(View.VISIBLE);
+            LinearLayout card = findViewById(R.id.cardEmpleado);
+            card.setVisibility(View.VISIBLE);
+            ((TextView) card.getChildAt(0)).setText("Tu espacio de trabajo");
             ((TextView) findViewById(R.id.tvSubtitulo)).setText("Cuenta de " + Formato.nombreRol(rol));
-            ((TextView) findViewById(R.id.tvEmpleado)).setText("Tu cuenta es de " + Formato.nombreRol(rol)
-                    + ". Las bandejas de trabajo (solicitudes, reservaciones y administración) están en la página web de GERONEX."
-                    + " Aquí puedes consultar el catálogo y tu cuenta.");
+            ((TextView) findViewById(R.id.tvEmpleado)).setText(textoRol(rol));
+            contTrabajo = new LinearLayout(this);
+            contTrabajo.setOrientation(LinearLayout.VERTICAL);
+            card.addView(contTrabajo);
+            pintarAccesosEmpleado(null);
         }
 
         findViewById(R.id.btnNuevaSolicitud).setOnClickListener(v -> abrir(NuevaSolicitudActivity.class));
@@ -96,6 +106,108 @@ public class MainActivity extends BaseActivity {
         }
         if (esCliente) {
             cargarResumen();
+        } else if (contTrabajo != null) {
+            cargarPendientes();
+        }
+    }
+
+    // ------------------------------------------------------------------ espacio de trabajo de empleados
+
+    private static String textoRol(String rol) {
+        switch (rol) {
+            case "AGENTE": return "Atiende las solicitudes de viaje y arma cotizaciones con servicios del catálogo.";
+            case "RESPONSABLE_RESERVACIONES": return "Valida la disponibilidad con los proveedores y confirma o rechaza reservaciones.";
+            case "SUPERVISOR": return "Supervisa las solicitudes y valida reservaciones.";
+            case "ADMINISTRADOR": return "Crea cuentas de empleados, activa o desactiva cuentas y revisa la operación.";
+            case "RESPONSABLE_PROVEEDORES": return "Da de alta proveedores y servicios, cambia precios, cupos y fotos del catálogo.";
+            case "AUDITOR": return "Consulta solicitudes y reservaciones (solo lectura).";
+            default: return "";
+        }
+    }
+
+    /** pendientes: {solicitudes nuevas, reservaciones por validar}; null mientras cargan. */
+    private void pintarAccesosEmpleado(int[] pendientes) {
+        contTrabajo.removeAllViews();
+        String nuevas = pendientes == null ? "" : "  (" + pendientes[0] + " nuevas)";
+        String porValidar = pendientes == null ? "" : "  (" + pendientes[1] + " por validar)";
+        switch (rolActual) {
+            case "AGENTE":
+                acceso("Bandeja de solicitudes" + nuevas, R.drawable.bg_boton_verde, SolicitudesActivity.class);
+                break;
+            case "RESPONSABLE_RESERVACIONES":
+                acceso("Validar reservaciones" + porValidar, R.drawable.bg_boton_verde, ValidarReservacionesActivity.class);
+                break;
+            case "SUPERVISOR":
+                acceso("Validar reservaciones" + porValidar, R.drawable.bg_boton_verde, ValidarReservacionesActivity.class);
+                acceso("Solicitudes de viaje" + nuevas, R.drawable.bg_boton_rojo, SolicitudesActivity.class);
+                break;
+            case "ADMINISTRADOR":
+                acceso("Cuentas y usuarios", R.drawable.bg_boton_verde, AdminActivity.class);
+                acceso("Proveedores y servicios", R.drawable.bg_boton_rojo, ProveedoresActivity.class);
+                acceso("Reservaciones" + porValidar, R.drawable.bg_boton_naranja, ValidarReservacionesActivity.class);
+                acceso("Solicitudes de viaje" + nuevas, R.drawable.bg_boton_azul, SolicitudesActivity.class);
+                break;
+            case "RESPONSABLE_PROVEEDORES":
+                acceso("Proveedores y servicios", R.drawable.bg_boton_verde, ProveedoresActivity.class);
+                break;
+            case "AUDITOR":
+                acceso("Solicitudes de viaje" + nuevas, R.drawable.bg_boton_verde, SolicitudesActivity.class);
+                acceso("Reservaciones" + porValidar, R.drawable.bg_boton_naranja, ValidarReservacionesActivity.class);
+                break;
+            default:
+                break;
+        }
+        acceso("Catálogo de servicios", R.drawable.bg_boton_azul, CatalogoActivity.class);
+    }
+
+    private void acceso(String texto, int fondo, Class<?> pantalla) {
+        TextView b = new TextView(this);
+        b.setText(texto);
+        b.setTextSize(17);
+        b.setTypeface(b.getTypeface(), android.graphics.Typeface.BOLD);
+        b.setTextColor(getColor(fondo == R.drawable.bg_boton_naranja ? R.color.azul_marino : R.color.white));
+        b.setBackgroundResource(fondo);
+        b.setGravity(android.view.Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(58));
+        lp.topMargin = dp(12);
+        b.setLayoutParams(lp);
+        b.setOnClickListener(v -> startActivity(new Intent(this, pantalla)));
+        contTrabajo.addView(b);
+    }
+
+    /** Cuenta lo pendiente para mostrarlo en los botones (solo lo que el rol puede consultar). */
+    private void cargarPendientes() {
+        boolean veSolicitudes = esRol("AGENTE", "SUPERVISOR", "ADMINISTRADOR", "AUDITOR");
+        boolean veReservaciones = esRol("RESPONSABLE_RESERVACIONES", "SUPERVISOR", "ADMINISTRADOR", "AUDITOR");
+        if (!veSolicitudes && !veReservaciones) return;
+        int[] pendientes = {0, 0};
+        if (veSolicitudes) {
+            ApiClient.llamarLista(this, "GET", "/solicitudes?estatus=NUEVA", null, new ApiClient.RespuestaLista() {
+                @Override
+                public void onExito(JSONArray lista) {
+                    pendientes[0] = lista.length();
+                    pintarAccesosEmpleado(pendientes);
+                }
+
+                @Override
+                public void onError(int estado, String mensaje) {
+                    if (estado == 401) manejarError(estado, mensaje, null);
+                }
+            });
+        }
+        if (veReservaciones) {
+            ApiClient.llamarLista(this, "GET", "/reservaciones?estatus=POR_VALIDAR", null, new ApiClient.RespuestaLista() {
+                @Override
+                public void onExito(JSONArray lista) {
+                    pendientes[1] = lista.length();
+                    pintarAccesosEmpleado(pendientes);
+                }
+
+                @Override
+                public void onError(int estado, String mensaje) {
+                    if (estado == 401) manejarError(estado, mensaje, null);
+                }
+            });
         }
     }
 
@@ -204,8 +316,13 @@ public class MainActivity extends BaseActivity {
     // ------------------------------------------------------------------ navegacion
 
     private void abrir(Class<?> pantalla) {
+        if (invitado && pantalla != CatalogoActivity.class) {
+            confirmar("Inicia sesión", "Para pedir un viaje y ver tus cotizaciones necesitas una cuenta. Es gratis.", "Iniciar sesión",
+                    () -> startActivity(new Intent(this, LoginActivity.class)));
+            return;
+        }
         if (!esCliente && pantalla != CatalogoActivity.class) {
-            confirmar("Solo para clientes", "Esta sección es para clientes. Los empleados trabajan desde la página web de GERONEX.", "Entendido", () -> { });
+            confirmar("Solo para clientes", "Esta sección es para clientes. Tu espacio de trabajo está en esta misma pantalla.", "Entendido", () -> { });
             return;
         }
         startActivity(new Intent(this, pantalla));
@@ -226,6 +343,10 @@ public class MainActivity extends BaseActivity {
     }
 
     private void mostrarMenuCuenta(View anchor) {
+        if (invitado) {
+            startActivity(new Intent(this, LoginActivity.class));
+            return;
+        }
         PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenu().add(0, 1, 0, "Usuario: " + usuario).setEnabled(false);
         menu.getMenu().add(0, 3, 1, "Mi cuenta");
@@ -248,7 +369,7 @@ public class MainActivity extends BaseActivity {
                 case 2:
                     confirmar("Cerrar sesión", "¿Quieres salir de tu cuenta?", "Salir", () -> {
                         SesionStore.cerrar(MainActivity.this);
-                        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                        Intent intent = new Intent(MainActivity.this, MainActivity.class); // vuelve como invitado
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                     });
