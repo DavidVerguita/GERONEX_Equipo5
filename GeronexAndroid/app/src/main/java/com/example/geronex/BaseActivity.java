@@ -51,6 +51,27 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPostCreate(Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        respetarBarras(this); // aqui ya se llamo a setContentView en el onCreate de cada pantalla
+    }
+
+    /**
+     * Android 15+ dibuja la app debajo de la barra de estado y de navegacion: se deja ese espacio
+     * libre (en azul marino, como los encabezados) y tambien el del teclado cuando aparece.
+     */
+    static void respetarBarras(android.app.Activity a) {
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(a.getWindow(), false);
+        a.getWindow().getDecorView().setBackgroundColor(a.getColor(R.color.azul_marino));
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(a.findViewById(android.R.id.content), (v, insets) -> {
+            androidx.core.graphics.Insets b = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                    | androidx.core.view.WindowInsetsCompat.Type.displayCutout() | androidx.core.view.WindowInsetsCompat.Type.ime());
+            v.setPadding(b.left, b.top, b.right, b.bottom);
+            return androidx.core.view.WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         if (!isFinishing()) {

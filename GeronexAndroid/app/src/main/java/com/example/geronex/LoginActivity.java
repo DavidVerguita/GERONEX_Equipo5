@@ -31,6 +31,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_login);
+        BaseActivity.respetarBarras(this);
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
