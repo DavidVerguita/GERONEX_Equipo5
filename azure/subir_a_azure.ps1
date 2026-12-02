@@ -40,15 +40,18 @@ if ($LASTEXITCODE -ne 0) { throw "No hay conexión SSH. ¿La VM está encendida 
 }
 
 Paso "2/5 Compilando el backend ($(if ($Servidor -eq "tomcat") { "WAR para Tomcat" } else { "JAR" }))"
-# Se usa el Maven que trae IntelliJ (no hace falta instalar otro)
-$mvn = Get-Item "D:\Program Files\IntelliJ*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd",
-                "C:\Program Files\JetBrains\*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" -ErrorAction SilentlyContinue |
-       Select-Object -First 1
-if (-not $mvn) { throw "No encontré Maven. Abre el proyecto en IntelliJ y usa Maven > package." }
+# Maven: el que trae IntelliJ o uno instalado (por ejemplo con: winget install Apache.Maven)
+$mvn = @(Get-Item "D:\Program Files\IntelliJ*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd",
+                  "C:\Program Files\JetBrains\*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" -ErrorAction SilentlyContinue) +
+       @(Get-Command mvn.cmd -ErrorAction SilentlyContinue | ForEach-Object { Get-Item $_.Source }) | Select-Object -First 1
+if (-not $mvn) { throw "No encontré Maven. Instálalo (winget install Apache.Maven) o abre el proyecto en IntelliJ." }
 # El backend pide Java 21 o más nuevo; el JAVA_HOME del sistema puede ser Java 11, así que se elige aquí.
-$java = @("C:\Program Files\Java\jdk-23") + (Get-Item "D:\Program Files\IntelliJ*\jbr" -ErrorAction SilentlyContinue).FullName |
-        Where-Object { $_ -and (Test-Path "$_\bin\java.exe") } | Select-Object -First 1
-if (-not $java) { throw "No encontré Java 21+ (jdk-23 o el JBR de IntelliJ)." }
+# Sirve el JDK 21+ instalado, el JBR de IntelliJ o el de Android Studio (que ya es Java 21).
+$java = @((Get-Item "C:\Program Files\Java\jdk-2*", "C:\Program Files\Eclipse Adoptium\jdk-2*", "C:\Program Files\Microsoft\jdk-2*" -ErrorAction SilentlyContinue).FullName) +
+        @((Get-Item "D:\Program Files\IntelliJ*\jbr", "C:\Program Files\JetBrains\*\jbr", "C:\Program Files\Android\Android Studio\jbr" -ErrorAction SilentlyContinue).FullName) |
+        Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((Get-Content "$_\release" -ErrorAction SilentlyContinue | Out-String) -match 'JAVA_VERSION="(2[1-9]|[3-9]\d)') } |
+        Select-Object -First 1
+if (-not $java) { throw "No encontré Java 21 o más nuevo (JDK, IntelliJ o Android Studio)." }
 $env:JAVA_HOME = $java
 Push-Location $backend
 if ($Servidor -eq "tomcat") { & $mvn.FullName -q -DskipTests -Ptomcat package } else { & $mvn.FullName -q -DskipTests package }

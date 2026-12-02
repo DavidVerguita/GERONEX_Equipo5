@@ -66,9 +66,22 @@ Si sobra tiempo: rechazar una reservación con motivo (la solicitud regresa al a
 **Sí funciona, y es más fácil que con el teléfono.** El emulador sale a internet por la computadora,
 así que llega a la VM de Azure sin cable USB ni `adb reverse`.
 
-1. Android Studio → **Device Manager** → *Create device* (por ejemplo Pixel 8, imagen de Android 15 o 16) → iniciarlo.
-2. **Build → Select Build Variant…** → elegir **azure** (apunta a `http://20.69.91.86/api`).
-3. ▶ Run. La app abre como invitado.
+**Hacerlo HOY con internet** (descarga varios GB). Requisitos de la PC: 8 GB de RAM o más, unos 15 GB
+libres y la virtualización activada en el BIOS (si el emulador dice "HAXM/WHPX/Hypervisor", es eso).
+
+1. Instalar la versión **más nueva** de Android Studio (el proyecto usa AGP 9.3 y compileSdk 37).
+2. *File → Open* → elegir la carpeta **`GeronexAndroid`** (no la raíz del repositorio).
+   Esperar a que termine *Gradle sync* (barra de abajo). Si pide instalar "Android SDK Platform 37"
+   o "Build Tools", aceptar.
+3. **Device Manager** (ícono de teléfono a la derecha) → **+ → Create Virtual Device** → *Pixel 8* →
+   imagen del sistema **API 36 o 37, x86_64** (botón de descarga) → Finish → ▶ para encenderlo.
+4. **Build → Select Build Variant…** → en `app` elegir **azure** (apunta a `http://20.69.91.86/api`).
+5. Arriba, elegir el emulador en la lista de dispositivos y ▶ **Run 'app'**. La app abre como invitado.
+6. Si se presenta con la VM de Tomcat: en la app, **Entrar** → abajo *Servidor: …* → escribir
+   `http://<IP de su VM>/api` → Guardar. Desde ahí la app usa esa VM (se queda guardado).
+
+Para que se vea grande en el proyector: en la ventana del emulador, botón de "pantalla completa" o
+*View → Tool Windows → Running Devices* y arrastrarla a una ventana aparte.
 4. Si la IP de la VM cambió (ver punto 4), **no hay que recompilar**: en la pantalla de inicio de sesión,
    abajo dice *Servidor: …*; se toca y se escribe la nueva, por ejemplo `http://20.69.91.86/api`.
 
@@ -143,6 +156,25 @@ cd GERONEX_Equipo5\geronex-backend\pruebas
 $env:GERONEX_API="http://<SU_IP>/api"; node prueba_api.mjs
 ```
 Para llenar su VM con viajes de ejemplo: `$env:GERONEX_API="http://<SU_IP>/api"; node poblar_demo.mjs`
+
+### Si tu compañero lo sube con su propio Claude Code
+
+Él clona el repositorio en su PC y le pega esto a su Claude Code (cambiando los datos en `< >`):
+
+```text
+Clona https://github.com/DavidVerguita/GERONEX_Equipo5.git en la rama FrontendWebYBackend.
+Lee CLAUDE.md y la sección 4 de GUIA_PRESENTACION.md. Quiero desplegar GERONEX en MI
+máquina virtual de Azure usando Tomcat (modo tomcat), con el script azure\subir_a_azure.ps1:
+  -Servidor tomcat -Ip <IP de mi VM> -Usuario <mi usuario de la VM> -Llave "<ruta de mi llave .pem>"
+Mi VM es Ubuntu <22.04/24.04> y ya tiene abiertos los puertos 22 y 80.
+Si falta Maven, instálalo con winget (Apache.Maven); Java 21+ puede ser el de Android Studio.
+Cuando la contraseña de MySQL se pida, déjame escribirla a mí. Al terminar, corre
+pruebas\prueba_api.mjs y pruebas\poblar_demo.mjs contra http://<IP de mi VM>/api
+y dime qué salió. No modifiques el código del proyecto sin preguntarme.
+```
+
+Qué necesita tener él: Git, PowerShell (viene con Windows), su llave `.pem`, Node.js (para las pruebas)
+y Java 21+ (el de Android Studio sirve). Maven lo puede instalar su Claude.
 
 Qué decir en la presentación: "Desplegamos el mismo sistema de dos formas: con **nginx como proxy inverso**
 delante del JAR de Spring Boot (Tomcat embebido), y como **WAR en un Tomcat 11 independiente**. Las dos
