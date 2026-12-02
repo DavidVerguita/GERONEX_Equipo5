@@ -58,7 +58,7 @@ New-Item -ItemType Directory -Force "$subida\web", "$subida\db", "$subida\semill
 Copy-Item "$web\*.html" "$subida\web"
 Copy-Item "$web\css", "$web\js", "$web\img" "$subida\web" -Recurse
 Copy-Item (Join-Path $raiz "db\0*.sql") "$subida\db"
-foreach ($f in "registro_admin", "registro_cliente", "login_admin", "crear_agente", "crear_responsable") {
+foreach ($f in "registro_admin", "registro_cliente", "login_admin", "crear_agente", "crear_responsable", "crear_proveedores") {
     Copy-Item "$backend\pruebas\$f.json" "$subida\semilla"
 }
 Copy-Item $jar.FullName "$subida\geronex-backend.jar"

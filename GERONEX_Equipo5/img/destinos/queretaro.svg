@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Querétaro, México">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M223.5,47.6a25.9,25.9 0 1,0 51.9,0a25.9,25.9 0 1,0 -51.9,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M326,48q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M70.6,41q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M20,88h360v16h-360z" fill="#2D4059"/>
+  <path d="M20,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M20,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M60,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M60,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M100,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M100,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M140,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M140,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M180,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M180,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M220,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M220,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M260,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M260,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M300,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M300,134h8v64h-8z" fill="#2D4059"/>
+  <path d="M340,104h40v34q-20,-30 -40,0z" fill="#2D4059"/>
+  <path d="M340,134h8v64h-8z" fill="#2D4059"/>
+</svg>

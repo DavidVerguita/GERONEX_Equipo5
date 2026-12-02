@@ -52,7 +52,11 @@ public class SecurityConfig {
                         // --- Publicas ---
                         .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/salud", "/api/categorias",
-                                "/api/servicios", "/api/servicios/*").permitAll()
+                                "/api/servicios", "/api/servicios/*", "/api/servicios/*/imagen").permitAll()
+
+                        // --- Responsable de proveedores: proveedores, servicios, cupos e imagenes ---
+                        .requestMatchers("/api/gestion/**")
+                                .hasAnyRole(Roles.RESPONSABLE_PROVEEDORES, Roles.ADMINISTRADOR)
 
                         // --- Administracion de cuentas y agentes ---
                         .requestMatchers("/api/admin/**").hasRole(Roles.ADMINISTRADOR)
@@ -83,8 +87,10 @@ public class SecurityConfig {
                                 .hasAnyRole(Roles.RESPONSABLE_RESERVACIONES, Roles.SUPERVISOR)
                         .requestMatchers(HttpMethod.POST, "/api/reservaciones/*/cancelar").hasRole(Roles.CLIENTE)
 
-                        // --- Todo lo demas (por ejemplo /api/usuarios/me): cualquier sesion valida ---
-                        .anyRequest().authenticated())
+                        // --- Todo lo demas de la API (por ejemplo /api/usuarios/me): cualquier sesion valida ---
+                        .requestMatchers("/api/**").authenticated()
+                        // Fuera de /api solo hay archivos de la web (cuando se despliega como WAR en Tomcat)
+                        .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(convertidorJwt()))
                         .authenticationEntryPoint(SecurityConfig::sinSesion)

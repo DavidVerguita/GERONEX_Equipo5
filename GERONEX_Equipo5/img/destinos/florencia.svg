@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Florencia, Italia">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M216.3,51.7a22.3,22.3 0 1,0 44.5,0a22.3,22.3 0 1,0 -44.5,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M362.6,30.1q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M365.9,42.5q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M120,138h160v60h-160z" fill="#2D4059"/>
+  <path d="M146,138Q150,68 200,66Q250,68 254,138z" fill="#2D4059"/>
+  <path d="M198.5,48h3v20h-3z" fill="#2D4059"/>
+  <path d="M120,138q16,-36 32,0z" fill="#2D4059"/>
+  <path d="M248,138q16,-36 32,0z" fill="#2D4059"/>
+  <path d="M290,68h22v130h-22z" fill="#2D4059"/>
+  <path d="M60,158h280v40h-280z" fill="#2D4059"/>
+</svg>

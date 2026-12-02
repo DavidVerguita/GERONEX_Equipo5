@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="San Francisco, Estados Unidos">
+  <path d="M0,0h400v240h-400z" fill="#f6b27a"/>
+  <path d="M0,90h400v150h-400z" fill="#fbd9b0" opacity="0.8"/>
+  <path d="M72.4,47.9a20.7,20.7 0 1,0 41.3,0a20.7,20.7 0 1,0 -41.3,0z" fill="#F07B3F" opacity="0.9"/>
+  <path d="M211.7,50.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M335.2,54.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M0,158h400v8h-400z" fill="#c0392b"/>
+  <path d="M80,48h12v150h-12z" fill="#c0392b"/>
+  <path d="M300,48h12v150h-12z" fill="#c0392b"/>
+  <path d="M0,118Q43,138 86,52Q196,168 306,52Q353,138 400,118" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M76,78h20v5h-20z" fill="#c0392b"/>
+  <path d="M296,78h20v5h-20z" fill="#c0392b"/>
+</svg>

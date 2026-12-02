@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERONEX - Proveedores y servicios</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/geronex.css">
+    <link rel="stylesheet" href="css/proveedores.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">GERONEX</a>
+        <ul class="nav-links"><li id="nav-sesion"></li></ul>
+    </nav>
+
+    <main class="pagina">
+        <div class="encabezado">
+            <div>
+                <h1>Proveedores y servicios</h1>
+                <p>Da de alta hoteles, vuelos, transporte y paquetes; cambia precios, cupos y la foto que ve el cliente.</p>
+            </div>
+            <div class="acciones mt-0">
+                <button class="btn btn-claro" id="btn-nuevo-proveedor" type="button">Nuevo proveedor</button>
+                <button class="btn btn-primario" id="btn-nuevo-servicio" type="button">Nuevo servicio</button>
+            </div>
+        </div>
+        <div id="msg" class="msg mb-1"></div>
+        <div id="resumen"></div>
+        <div class="pestanas" id="pestanas">
+            <button type="button" data-vista="servicios" class="activo">Servicios<span class="n" id="n-servicios">0</span></button>
+            <button type="button" data-vista="proveedores">Proveedores<span class="n" id="n-proveedores">0</span></button>
+        </div>
+
+        <!-- Servicios -->
+        <section id="vista-servicios">
+            <div class="barra-filtros">
+                <div class="chips" id="chips"></div>
+            </div>
+            <div class="barra-filtros">
+                <input type="search" id="f-texto" placeholder="Buscar por nombre, destino o proveedor" aria-label="Buscar servicio">
+                <select id="f-destino" aria-label="Destino"><option value="">Todos los destinos</option></select>
+                <select id="f-proveedor" aria-label="Proveedor"><option value="">Todos los proveedores</option></select>
+                <select id="f-estatus" aria-label="Estatus">
+                    <option value="">Activos e inactivos</option><option value="ACTIVO">Solo activos</option><option value="INACTIVO">Solo inactivos</option>
+                </select>
+                <label><input type="checkbox" id="f-pocos"> Cupo bajo (5 o menos)</label>
+                <label><input type="checkbox" id="f-sin-foto"> Sin foto propia</label>
+                <span class="contador" id="contador"></span>
+            </div>
+            <div id="lista-servicios"><div class="esqueleto"></div></div>
+        </section>
+
+        <!-- Proveedores -->
+        <section id="vista-proveedores" hidden>
+            <div class="barra-filtros">
+                <input type="search" id="f-prov-texto" placeholder="Buscar proveedor por nombre o correo" aria-label="Buscar proveedor">
+                <span class="contador" id="contador-prov"></span>
+            </div>
+            <div class="panel"><div id="lista-proveedores"></div></div>
+        </section>
+    </main>
+
+    <!-- Formulario de servicio (alta y cambio) -->
+    <dialog class="dialogo dialogo-ancho" id="dlg-servicio">
+        <form id="form-servicio" novalidate>
+            <h3 id="titulo-servicio">Nuevo servicio</h3>
+            <div class="form-servicio">
+                <div class="foto-editor">
+                    <img id="s-foto" src="img/destinos/generico.svg" alt="Vista previa de la foto del servicio">
+                    <label class="btn btn-claro btn-chico" for="s-archivo">Elegir foto…</label>
+                    <input type="file" id="s-archivo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                    <p class="meta" id="s-foto-nota">Sin foto propia: se usa la ilustración del destino.</p>
+                </div>
+                <div>
+                    <div class="form-fila">
+                        <div class="form-group"><label for="s-categoria">Tipo</label><select id="s-categoria" required></select></div>
+                        <div class="form-group"><label for="s-proveedor">Proveedor</label><select id="s-proveedor" required></select></div>
+                    </div>
+                    <div class="form-group"><label for="s-nombre">Nombre del servicio</label>
+                        <input type="text" id="s-nombre" maxlength="100" required placeholder="Ej. Hotel Mirador del Mar"></div>
+                    <div class="form-group"><label for="s-destino">Destino</label>
+                        <input type="text" id="s-destino" maxlength="100" required list="destinos" placeholder="Ej. Cancún, París, Tokio">
+                        <datalist id="destinos"></datalist></div>
+                    <div class="form-group"><label for="s-descripcion">Descripción</label>
+                        <textarea id="s-descripcion" maxlength="500" placeholder="Qué incluye: habitación, comidas, equipaje, guía…"></textarea></div>
+                    <div class="form-fila">
+                        <div class="form-group"><label for="s-precio">Precio (MXN)</label>
+                            <input type="number" id="s-precio" min="0" max="99999999.99" step="0.01" required></div>
+                        <div class="form-group"><label for="s-unidad">Se cobra</label>
+                            <select id="s-unidad" required><option value="por noche">por noche</option><option value="por persona">por persona</option><option value="por viaje">por viaje</option></select></div>
+                        <div class="form-group"><label for="s-cupo">Cupo total</label>
+                            <input type="number" id="s-cupo" min="0" max="10000" step="1" required></div>
+                    </div>
+                    <p class="meta" id="s-cupo-nota"></p>
+                </div>
+            </div>
+            <div id="msg-servicio" class="msg"></div>
+            <div class="acciones">
+                <button type="button" class="btn btn-claro" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primario">Guardar servicio</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Formulario de proveedor -->
+    <dialog class="dialogo" id="dlg-proveedor">
+        <form id="form-proveedor" novalidate>
+            <h3 id="titulo-proveedor">Nuevo proveedor</h3>
+            <div class="form-group"><label for="p-nombre">Nombre de la empresa</label>
+                <input type="text" id="p-nombre" maxlength="100" required></div>
+            <div class="form-fila">
+                <div class="form-group"><label for="p-telefono">Teléfono (10 dígitos)</label>
+                    <input type="tel" id="p-telefono" maxlength="10" pattern="[0-9]{10}" placeholder="Opcional"></div>
+                <div class="form-group"><label for="p-correo">Correo</label>
+                    <input type="email" id="p-correo" maxlength="254" placeholder="Opcional"></div>
+            </div>
+            <div id="msg-proveedor" class="msg"></div>
+            <div class="acciones">
+                <button type="button" class="btn btn-claro" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primario">Guardar proveedor</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer><p>&copy; 2026 GERONEX - Todos los derechos reservados.</p></footer>
+
+    <script src="js/geronex.js"></script>
+    <script src="js/proveedores.js"></script>
+</body>
+</html>

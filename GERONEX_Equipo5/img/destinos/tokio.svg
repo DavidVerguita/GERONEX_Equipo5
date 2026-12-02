@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tokio, Japón">
+  <path d="M0,0h400v240h-400z" fill="#f6b27a"/>
+  <path d="M0,90h400v150h-400z" fill="#fbd9b0" opacity="0.8"/>
+  <path d="M208.7,51.3a24.2,24.2 0 1,0 48.4,0a24.2,24.2 0 1,0 -48.4,0z" fill="#F07B3F" opacity="0.9"/>
+  <path d="M213,51.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M70,65.6q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M60,200l140,-120 140,120z" fill="#7d93ad"/>
+  <path d="M176,101l24,-21 24,21 -12,-3 -12,8 -12,-8z" fill="#ffffff"/>
+  <path d="M136,78h12v120h-12z" fill="#c0392b"/>
+  <path d="M252,78h12v120h-12z" fill="#c0392b"/>
+  <path d="M124,94h152v9h-152z" fill="#c0392b"/>
+  <path d="M104,66Q200,78 296,66l-4,12Q200,88 108,78z" fill="#2D4059"/>
+</svg>

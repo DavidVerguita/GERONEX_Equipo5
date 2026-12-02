@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tulum, México">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M73.8,65.8a22.3,22.3 0 1,0 44.5,0a22.3,22.3 0 1,0 -44.5,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M331,60.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M140.2,60.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M110,166h180v18h-180z" fill="#2D4059"/>
+  <path d="M126,148h148v18h-148z" fill="#2D4059" opacity="0.96"/>
+  <path d="M142,130h116v18h-116z" fill="#2D4059" opacity="0.92"/>
+  <path d="M158,112h84v18h-84z" fill="#2D4059" opacity="0.88"/>
+  <path d="M174,94h52v18h-52z" fill="#2D4059" opacity="0.84"/>
+  <path d="M182,72h36v22h-36z" fill="#2D4059"/>
+  <path d="M192,94h16v90h-16z" fill="#F9F5EB" opacity="0.35"/>
+</svg>

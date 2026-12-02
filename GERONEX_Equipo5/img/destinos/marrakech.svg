@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Marrakech, Marruecos">
+  <path d="M0,0h400v240h-400z" fill="#f6b27a"/>
+  <path d="M0,90h400v150h-400z" fill="#fbd9b0" opacity="0.8"/>
+  <path d="M247.6,50.3a20.9,20.9 0 1,0 41.8,0a20.9,20.9 0 1,0 -41.8,0z" fill="#F07B3F" opacity="0.9"/>
+  <path d="M303.7,35.1q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M325.8,43.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,186q80,-40 170,-10t230,-16V240H0z" fill="#e9b872"/>
+  <path d="M0,206q110,-30 230,-4t170,-10V240H0z" fill="#d89b52"/>
+  <path d="M0,224h400v16h-400z" fill="#c7843d"/>
+  <path d="M120,150h160v60h-160z" fill="#5a3b1f"/>
+  <path d="M146,150Q150,80 200,78Q250,80 254,150z" fill="#5a3b1f"/>
+  <path d="M198.5,60h3v20h-3z" fill="#5a3b1f"/>
+  <path d="M120,150q16,-36 32,0z" fill="#5a3b1f"/>
+  <path d="M248,150q16,-36 32,0z" fill="#5a3b1f"/>
+  <path d="M88,60h10v150h-10z" fill="#5a3b1f"/>
+  <path d="M86,60L93,38L100,60z" fill="#5a3b1f"/>
+  <path d="M302,60h10v150h-10z" fill="#5a3b1f"/>
+  <path d="M300,60L307,38L314,60z" fill="#5a3b1f"/>
+</svg>

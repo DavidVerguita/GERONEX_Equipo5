@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Madrid, España">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M27.6,40.6a26.3,26.3 0 1,0 52.5,0a26.3,26.3 0 1,0 -52.5,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M126.9,46.3q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M224.9,62.9q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M150,128h100v70h-100z" fill="#2D4059"/>
+  <path d="M150,128L200,98L250,128z" fill="#2D4059"/>
+  <path d="M122,78h30v120h-30z" fill="#2D4059"/>
+  <path d="M120,78L137,40L154,78z" fill="#2D4059"/>
+  <path d="M248,78h30v120h-30z" fill="#2D4059"/>
+  <path d="M246,78L263,40L280,78z" fill="#2D4059"/>
+  <path d="M188,198v-26q12,-16 24,0v26z" fill="#F9F5EB" opacity="0.5"/>
+  <path d="M191,136a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z" fill="#F9F5EB" opacity="0.45"/>
+</svg>

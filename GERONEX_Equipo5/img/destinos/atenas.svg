@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Atenas, Grecia">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M312.7,45.6a28.4,28.4 0 1,0 56.9,0a28.4,28.4 0 1,0 -56.9,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M314,64.3q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M324.6,49.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M20,198Q200,138 380,198z" fill="#b9a37e"/>
+  <path d="M100,154h200v8h-200z" fill="#efe6d2"/>
+  <path d="M108,80h184v10h-184z" fill="#efe6d2"/>
+  <path d="M104,80L200,52L296,80z" fill="#efe6d2"/>
+  <path d="M112,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M133,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M154,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M175,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M196,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M217,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M238,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M259,90h9v64h-9z" fill="#efe6d2"/>
+  <path d="M280,90h9v64h-9z" fill="#efe6d2"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Buenos Aires, Argentina">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M36.4,55.2a25.2,25.2 0 1,0 50.4,0a25.2,25.2 0 1,0 -50.4,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M151.5,54.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M220.9,64.9q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M188,198L192,48L200,32L208,48L212,198z" fill="#F9F5EB"/>
+  <path d="M60,194h280v4h-280z" fill="#2D4059"/>
+  <path d="M30,126h35.1v72h-35.1z" fill="#2D4059" opacity="0.885"/>
+  <path d="M34,170h27.1v3h-27.1z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M72.4,140.1h16v3h-16z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M99.8,149.3h31.7v48.7h-31.7z" fill="#2D4059" opacity="0.89"/>
+  <path d="M135.5,137.3h32.4v60.7h-32.4z" fill="#2D4059" opacity="0.95"/>
+  <path d="M139.5,181.3h24.4v3h-24.4z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M176.1,99.5h19.5v3h-19.5z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M176.1,147.5h19.5v3h-19.5z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M203.4,90.1h36.8v107.9h-36.8z" fill="#2D4059" opacity="0.9690000000000001"/>
+  <path d="M207.4,122.1h28.8v3h-28.8z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M207.4,170.1h28.8v3h-28.8z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M247.1,160.5h28.3v3h-28.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M287,147.3h16.3v3h-16.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M312.7,104.8h20.3v93.2h-20.3z" fill="#2D4059" opacity="0.8959999999999999"/>
+  <path d="M316.7,148.8h12.3v3h-12.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M338.1,128.2h39.1v69.8h-39.1z" fill="#2D4059" opacity="0.9059999999999999"/>
+  <path d="M342.1,172.2h31.1v3h-31.1z" fill="#F9F5EB" opacity="0.25"/>
+</svg>

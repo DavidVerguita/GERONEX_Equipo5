@@ -35,6 +35,23 @@ public class Disponibilidad {
     public Integer getCupoTotal() { return cupoTotal; }
     public Integer getCupoDisponible() { return cupoDisponible; }
 
+    public void setServicio(Servicio servicio) { this.servicio = servicio; }
+
+    /**
+     * Cambia el cupo total sin perder los lugares ya vendidos:
+     * si habia 20 y quedan 15 (5 vendidos), con un total nuevo de 30 quedan 25.
+     * Regresa false si el total nuevo es menor que lo ya vendido.
+     */
+    public boolean cambiarTotal(int nuevoTotal) {
+        int vendidos = cupoTotal == null ? 0 : cupoTotal - cupoDisponible;
+        if (nuevoTotal < vendidos) {
+            return false;
+        }
+        this.cupoTotal = nuevoTotal;
+        this.cupoDisponible = nuevoTotal - vendidos;
+        return true;
+    }
+
     /** Aparta lugares. Quien llama ya comprobo que hay suficientes. */
     public void descontar(int cantidad) {
         this.cupoDisponible = cupoDisponible - cantidad;

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Seúl, Corea del Sur">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M223.1,67.4a23.3,23.3 0 1,0 46.6,0a23.3,23.3 0 1,0 -46.6,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M111.2,64.3q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M121.1,59.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M155,164h90v34h-90z" fill="#8e3b2f"/>
+  <path d="M131,166Q200,148 269,166l-8,6H139z" fill="#2D4059"/>
+  <path d="M165,130h70v34h-70z" fill="#8e3b2f"/>
+  <path d="M141,132Q200,114 259,132l-8,6H149z" fill="#2D4059"/>
+  <path d="M175,96h50v34h-50z" fill="#8e3b2f"/>
+  <path d="M151,98Q200,80 249,98l-8,6H159z" fill="#2D4059"/>
+  <path d="M185,62h30v34h-30z" fill="#8e3b2f"/>
+  <path d="M161,64Q200,46 239,64l-8,6H169z" fill="#2D4059"/>
+  <path d="M198.5,8h3v26h-3z" fill="#2D4059"/>
+</svg>

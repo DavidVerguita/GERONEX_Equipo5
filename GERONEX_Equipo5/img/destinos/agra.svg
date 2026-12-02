@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Agra, India">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M70.3,62.8a24.9,24.9 0 1,0 49.9,0a24.9,24.9 0 1,0 -49.9,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M92.6,34.7q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M124.7,41.3q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,186q80,-40 170,-10t230,-16V240H0z" fill="#e9b872"/>
+  <path d="M0,206q110,-30 230,-4t170,-10V240H0z" fill="#d89b52"/>
+  <path d="M0,224h400v16h-400z" fill="#c7843d"/>
+  <path d="M50,196h300v14h-300z" fill="#f4efe6"/>
+  <path d="M140,130h120v66h-120z" fill="#ffffff"/>
+  <path d="M156,130Q150,60 200,54Q250,60 244,130z" fill="#ffffff"/>
+  <path d="M198.5,34h3v22h-3z" fill="#d8cfbf"/>
+  <path d="M186,196v-40q14,-20 28,0v40z" fill="#d8cfbf"/>
+  <path d="M70,90h8v106h-8z" fill="#ffffff"/>
+  <path d="M100,90h8v106h-8z" fill="#ffffff"/>
+  <path d="M292,90h8v106h-8z" fill="#ffffff"/>
+  <path d="M322,90h8v106h-8z" fill="#ffffff"/>
+  <path d="M67,88a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" fill="#ffffff"/>
+  <path d="M97,88a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" fill="#ffffff"/>
+  <path d="M289,88a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" fill="#ffffff"/>
+  <path d="M319,88a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" fill="#ffffff"/>
+</svg>

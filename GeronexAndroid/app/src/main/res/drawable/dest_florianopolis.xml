@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Florianópolis, Brasil. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#2D4059" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#4A6385" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.9" android:pathData="M195.9,63.3a25.7,25.7 0 1,0 51.5,0a25.7,25.7 0 1,0 -51.5,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M160.6,50.5q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M198.5,52.7q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#1FB5C2" android:pathData="M0,122h400v60h-400z"/>
+    <path android:strokeColor="#BFF0F2" android:strokeWidth="2" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0"/>
+    <path android:fillColor="#F3DFB4" android:pathData="M0,178q100,-20 200,-6t200,-4V240H0z"/>
+    <path android:fillColor="#EAD09A" android:pathData="M0,204q120,-16 240,-4t160,-6V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M140,184q30,-26 60,-22t60,22z"/>
+    <path android:fillColor="#F9F5EB" android:pathData="M184,166L190,54L210,54L216,166z"/>
+    <path android:fillColor="#EA5455" android:pathData="M185,134L187,114L213,114L215,134z"/>
+    <path android:fillColor="#EA5455" android:pathData="M188,92L189,74L211,74L212,92z"/>
+    <path android:fillColor="#2D4059" android:pathData="M188,38h24v16h-24z"/>
+    <path android:fillColor="#EA5455" android:pathData="M186,38L200,24L214,38z"/>
+    <path android:fillColor="#FFF2A8" android:pathData="M194,42h12v9h-12z"/>
+</vector>

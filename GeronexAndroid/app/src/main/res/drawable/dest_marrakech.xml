@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marrakech, Marruecos. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#F6B27A" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#FBD9B0" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F07B3F" android:fillAlpha="0.9" android:pathData="M247.6,50.3a20.9,20.9 0 1,0 41.8,0a20.9,20.9 0 1,0 -41.8,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M303.7,35.1q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M325.8,43.8q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#E9B872" android:pathData="M0,186q80,-40 170,-10t230,-16V240H0z"/>
+    <path android:fillColor="#D89B52" android:pathData="M0,206q110,-30 230,-4t170,-10V240H0z"/>
+    <path android:fillColor="#C7843D" android:pathData="M0,224h400v16h-400z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M120,150h160v60h-160z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M146,150Q150,80 200,78Q250,80 254,150z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M198.5,60h3v20h-3z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M120,150q16,-36 32,0z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M248,150q16,-36 32,0z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M88,60h10v150h-10z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M86,60L93,38L100,60z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M302,60h10v150h-10z"/>
+    <path android:fillColor="#5A3B1F" android:pathData="M300,60L307,38L314,60z"/>
+</vector>

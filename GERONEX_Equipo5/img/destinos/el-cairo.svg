@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="El Cairo, Egipto">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M335.1,68.3a23.8,23.8 0 1,0 47.5,0a23.8,23.8 0 1,0 -47.5,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M270.9,45.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M44.2,66q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,186q80,-40 170,-10t230,-16V240H0z" fill="#e9b872"/>
+  <path d="M0,206q110,-30 230,-4t170,-10V240H0z" fill="#d89b52"/>
+  <path d="M0,224h400v16h-400z" fill="#c7843d"/>
+  <path d="M30,210L120,90L210,210z" fill="#d9a35b"/>
+  <path d="M120,90L210,210L160,210z" fill="#b77f3d"/>
+  <path d="M190,210L270,106L350,210z" fill="#d9a35b"/>
+  <path d="M270,106L350,210L306,210z" fill="#b77f3d"/>
+  <path d="M320,210L360,160L400,210z" fill="#cf9650"/>
+</svg>

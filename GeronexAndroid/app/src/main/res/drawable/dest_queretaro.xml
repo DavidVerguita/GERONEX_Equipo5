@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Querétaro, México. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#7CC8E8" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#B9E3F2" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#FFF6DC" android:fillAlpha="0.9" android:pathData="M223.5,47.6a25.9,25.9 0 1,0 51.9,0a25.9,25.9 0 1,0 -51.9,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M326,48q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M70.6,41q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#9FB4C8" android:fillAlpha="0.7" android:pathData="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M0,196h400v44h-400z"/>
+    <path android:fillColor="#46586D" android:pathData="M0,214h400v26h-400z"/>
+    <path android:fillColor="#2D4059" android:pathData="M20,88h360v16h-360z"/>
+    <path android:fillColor="#2D4059" android:pathData="M20,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M20,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M60,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M60,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M100,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M100,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M140,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M140,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M180,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M180,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M220,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M220,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M260,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M260,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M300,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M300,134h8v64h-8z"/>
+    <path android:fillColor="#2D4059" android:pathData="M340,104h40v34q-20,-30 -40,0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M340,134h8v64h-8z"/>
+</vector>

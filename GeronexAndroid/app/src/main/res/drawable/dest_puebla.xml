@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Puebla, México. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#F6B27A" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#FBD9B0" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F07B3F" android:fillAlpha="0.9" android:pathData="M53.4,51.9a28.2,28.2 0 1,0 56.4,0a28.2,28.2 0 1,0 -56.4,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M243.6,65.9q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M350.8,32.4q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#9FB4C8" android:fillAlpha="0.7" android:pathData="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M0,196h400v44h-400z"/>
+    <path android:fillColor="#46586D" android:pathData="M0,214h400v26h-400z"/>
+    <path android:fillColor="#2D4059" android:pathData="M150,128h100v70h-100z"/>
+    <path android:fillColor="#2D4059" android:pathData="M150,128L200,98L250,128z"/>
+    <path android:fillColor="#2D4059" android:pathData="M122,78h30v120h-30z"/>
+    <path android:fillColor="#2D4059" android:pathData="M120,78L137,40L154,78z"/>
+    <path android:fillColor="#2D4059" android:pathData="M248,78h30v120h-30z"/>
+    <path android:fillColor="#2D4059" android:pathData="M246,78L263,40L280,78z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.5" android:pathData="M188,198v-26q12,-16 24,0v26z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.45" android:pathData="M191,136a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z"/>
+</vector>

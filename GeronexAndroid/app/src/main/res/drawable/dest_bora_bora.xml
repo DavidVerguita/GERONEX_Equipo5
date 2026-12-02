@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bora Bora, Polinesia Francesa. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#5AA9D6" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#A6D5EC" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#FFF6DC" android:fillAlpha="0.9" android:pathData="M210.4,53.7a22.9,22.9 0 1,0 45.9,0a22.9,22.9 0 1,0 -45.9,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M192.4,60q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M34.3,31.6q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#1FB5C2" android:pathData="M0,122h400v60h-400z"/>
+    <path android:strokeColor="#BFF0F2" android:strokeWidth="2" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0"/>
+    <path android:fillColor="#F3DFB4" android:pathData="M0,178q100,-20 200,-6t200,-4V240H0z"/>
+    <path android:fillColor="#EAD09A" android:pathData="M0,204q120,-16 240,-4t160,-6V240H0z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M48,134h4v50h-4z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M88,134h4v50h-4z"/>
+    <path android:fillColor="#C49A6C" android:pathData="M40,110h60v26h-60z"/>
+    <path android:fillColor="#8A5A2B" android:pathData="M32,112L70,84L108,112z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M138,134h4v50h-4z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M178,134h4v50h-4z"/>
+    <path android:fillColor="#C49A6C" android:pathData="M130,110h60v26h-60z"/>
+    <path android:fillColor="#8A5A2B" android:pathData="M122,112L160,84L198,112z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M228,134h4v50h-4z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M268,134h4v50h-4z"/>
+    <path android:fillColor="#C49A6C" android:pathData="M220,110h60v26h-60z"/>
+    <path android:fillColor="#8A5A2B" android:pathData="M212,112L250,84L288,112z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M318,134h4v50h-4z"/>
+    <path android:fillColor="#6B4A2B" android:pathData="M358,134h4v50h-4z"/>
+    <path android:fillColor="#C49A6C" android:pathData="M310,110h60v26h-60z"/>
+    <path android:fillColor="#8A5A2B" android:pathData="M302,112L340,84L378,112z"/>
+    <path android:fillColor="#8A5A2B" android:pathData="M0,130h400v4h-400z"/>
+</vector>

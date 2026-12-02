@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Río de Janeiro, Brasil">
+  <path d="M0,0h400v240h-400z" fill="#7cc8e8"/>
+  <path d="M0,90h400v150h-400z" fill="#b9e3f2" opacity="0.8"/>
+  <path d="M275.9,53.4a29.4,29.4 0 1,0 58.8,0a29.4,29.4 0 1,0 -58.8,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M235.1,33.7q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M46.2,46.1q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M70,184Q160,64 220,54Q280,74 360,184z" fill="#3f7a5c"/>
+  <path d="M216,16h8v40h-8z" fill="#F9F5EB"/>
+  <path d="M192,24h56v7h-56z" fill="#F9F5EB"/>
+  <path d="M215,12a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" fill="#F9F5EB"/>
+  <path d="M320,174q14,-70 34,-80q12,20 6,80z" fill="#2f5d46"/>
+</svg>

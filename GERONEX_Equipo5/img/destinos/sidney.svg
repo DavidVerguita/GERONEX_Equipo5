@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sídney, Australia">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M92.1,49.4a28.3,28.3 0 1,0 56.7,0a28.3,28.3 0 1,0 -56.7,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M41.5,48.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M305.6,48.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M60,164h280v20h-280z" fill="#e8e1d2"/>
+  <path d="M80,164Q90,94 140,101Q120,134 124,164z" fill="#ffffff"/>
+  <path d="M120,164Q130,64 180,74Q160,134 164,164z" fill="#ffffff"/>
+  <path d="M164,164Q174,44 224,56Q204,134 208,164z" fill="#ffffff"/>
+  <path d="M210,164Q220,68 270,77.6Q250,134 254,164z" fill="#ffffff"/>
+  <path d="M250,164Q260,94 310,101Q290,134 294,164z" fill="#ffffff"/>
+  <path d="M0,184h400v40h-400z" fill="#1f7fa8"/>
+</svg>

@@ -2,6 +2,7 @@
 pintarNav();
 let catalogo = [];
 let categoriaActual = '';
+let mostrar = 24; // el catálogo tiene cientos de servicios: se muestran de 24 en 24
 const $ = id => document.getElementById(id);
 const capital = t => t.charAt(0) + t.slice(1).toLowerCase();
 
@@ -28,8 +29,8 @@ function pintarDestinos() {
         d.desde = Math.min(d.desde, Number(s.precio));
         porDestino.set(s.destino, d);
     }
-    const lista = [...porDestino.values()].sort((a, b) => b.servicios - a.servicios);
-    $('lista-destinos').innerHTML = lista.map(d => `
+    const lista = [...porDestino.values()].sort((a, b) => b.servicios - a.servicios || a.destino.localeCompare(b.destino, 'es'));
+    $('lista-destinos').innerHTML = lista.slice(0, 12).map(d => `
         <button class="destino" data-ir-destino="${esc(d.destino)}" aria-label="Ver servicios en ${esc(d.destino)}">
             <img src="${imagenDestino(d.destino)}" alt="" loading="lazy">
             <div><h3>${esc(d.destino)}</h3><span>${d.servicios} servicio(s) · desde ${dinero(d.desde)}</span></div>
@@ -37,7 +38,7 @@ function pintarDestinos() {
     $('hero-datos').innerHTML = `<div><b>${lista.length}</b>destinos</div><div><b>${catalogo.length}</b>servicios</div>
         <div><b>${new Set(catalogo.map(s => s.proveedor)).size}</b>proveedores</div>`;
     for (const sel of [$('f-destino'), $('buscar-destino')]) {
-        sel.insertAdjacentHTML('beforeend', lista.map(d => `<option value="${esc(d.destino)}">${esc(d.destino)}</option>`).join(''));
+        sel.insertAdjacentHTML('beforeend', [...lista].sort((a, b) => a.destino.localeCompare(b.destino, 'es')).map(d => `<option value="${esc(d.destino)}">${esc(d.destino)}</option>`).join(''));
     }
 }
 
@@ -92,7 +93,8 @@ function etiquetaCupo(s) {
     return `<span class="cupo">${s.cupoDisponible} disponibles</span>`;
 }
 
-function pintarCatalogo() {
+function pintarCatalogo(masResultados) {
+    if (masResultados !== true) mostrar = 24; // los filtros llaman con un evento: vuelve a empezar
     document.querySelectorAll('.chip').forEach(c => c.classList.toggle('activo', c.dataset.cat === categoriaActual));
     const lista = filtrados();
     $('contador').textContent = `${lista.length} de ${catalogo.length} servicios`;
@@ -101,9 +103,9 @@ function pintarCatalogo() {
         return;
     }
     const puedeSolicitar = !Sesion.token() || Sesion.rol() === 'CLIENTE';
-    $('grid').innerHTML = lista.map(s => `
+    $('grid').innerHTML = lista.slice(0, mostrar).map(s => `
         <article class="card">
-            <div class="card-imagen"><img src="${imagenDestino(s.destino)}" alt="${esc(s.destino)}" loading="lazy">
+            <div class="card-imagen"><img src="${imagenServicio(s)}" alt="${esc(s.destino)}" loading="lazy">
                 <span class="etiqueta">${esc(s.categoria)}</span>${etiquetaCupo(s)}</div>
             <div class="card-content">
                 <h3>${esc(s.nombre)}</h3>
@@ -115,7 +117,8 @@ function pintarCatalogo() {
                     ${puedeSolicitar ? `<button class="btn btn-azul" data-destino="${esc(s.destino)}">Solicitar</button>` : ''}
                 </div>
             </div>
-        </article>`).join('');
+        </article>`).join('') + (lista.length > mostrar
+        ? `<div style="grid-column:1/-1;text-align:center"><button class="btn btn-azul" data-ver-mas>Ver más servicios (${lista.length - mostrar} restantes)</button></div>` : '');
 }
 
 async function cargarServicios() {
@@ -138,7 +141,7 @@ function abrirDetalle(id) {
     const puedeSolicitar = !Sesion.token() || Sesion.rol() === 'CLIENTE';
     const d = document.createElement('dialog');
     d.className = 'dialogo detalle-servicio';
-    d.innerHTML = `<img src="${imagenDestino(s.destino)}" alt="${esc(s.destino)}">
+    d.innerHTML = `<img src="${imagenServicio(s)}" alt="${esc(s.destino)}">
         <div class="cuerpo">
             <div class="fila-titulo"><h3>${esc(s.nombre)}</h3><span class="badge">${esc(s.categoria)}</span></div>
             <p style="margin:.4rem 0 1rem">${esc(s.descripcion || 'Sin descripción.')}</p>
@@ -166,6 +169,7 @@ function abrirDetalle(id) {
 }
 
 $('grid').addEventListener('click', ev => {
+    if (ev.target.closest('[data-ver-mas]')) { mostrar += 24; return pintarCatalogo(true); }
     const detalle = ev.target.closest('[data-detalle]');
     if (detalle) return abrirDetalle(Number(detalle.dataset.detalle));
     const boton = ev.target.closest('[data-destino]');

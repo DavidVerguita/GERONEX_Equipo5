@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seúl, Corea del Sur. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#5AA9D6" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#A6D5EC" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#FFF6DC" android:fillAlpha="0.9" android:pathData="M223.1,67.4a23.3,23.3 0 1,0 46.6,0a23.3,23.3 0 1,0 -46.6,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M111.2,64.3q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M121.1,59.2q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#9FB4C8" android:fillAlpha="0.7" android:pathData="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M0,196h400v44h-400z"/>
+    <path android:fillColor="#46586D" android:pathData="M0,214h400v26h-400z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M155,164h90v34h-90z"/>
+    <path android:fillColor="#2D4059" android:pathData="M131,166Q200,148 269,166l-8,6H139z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M165,130h70v34h-70z"/>
+    <path android:fillColor="#2D4059" android:pathData="M141,132Q200,114 259,132l-8,6H149z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M175,96h50v34h-50z"/>
+    <path android:fillColor="#2D4059" android:pathData="M151,98Q200,80 249,98l-8,6H159z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M185,62h30v34h-30z"/>
+    <path android:fillColor="#2D4059" android:pathData="M161,64Q200,46 239,64l-8,6H169z"/>
+    <path android:fillColor="#2D4059" android:pathData="M198.5,8h3v26h-3z"/>
+</vector>

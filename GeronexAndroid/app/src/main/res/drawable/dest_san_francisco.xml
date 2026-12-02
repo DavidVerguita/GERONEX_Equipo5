@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- San Francisco, Estados Unidos. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#F6B27A" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#FBD9B0" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F07B3F" android:fillAlpha="0.9" android:pathData="M72.4,47.9a20.7,20.7 0 1,0 41.3,0a20.7,20.7 0 1,0 -41.3,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M211.7,50.2q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M335.2,54.2q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#9FB4C8" android:fillAlpha="0.7" android:pathData="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M0,196h400v44h-400z"/>
+    <path android:fillColor="#46586D" android:pathData="M0,214h400v26h-400z"/>
+    <path android:fillColor="#C0392B" android:pathData="M0,158h400v8h-400z"/>
+    <path android:fillColor="#C0392B" android:pathData="M80,48h12v150h-12z"/>
+    <path android:fillColor="#C0392B" android:pathData="M300,48h12v150h-12z"/>
+    <path android:strokeColor="#C0392B" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M0,118Q43,138 86,52Q196,168 306,52Q353,138 400,118"/>
+    <path android:fillColor="#C0392B" android:pathData="M76,78h20v5h-20z"/>
+    <path android:fillColor="#C0392B" android:pathData="M296,78h20v5h-20z"/>
+</vector>

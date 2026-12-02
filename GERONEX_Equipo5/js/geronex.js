@@ -25,7 +25,8 @@ const Sesion = {
 // opciones.publica = true: no manda el token (catálogo), así un token vencido no estorba.
 async function api(ruta, opciones = {}) {
   const { publica, ...fetchOpciones } = opciones;
-  const cabeceras = { 'Content-Type': 'application/json' };
+  // Un archivo (Blob) viaja tal cual con su tipo; todo lo demás es JSON
+  const cabeceras = { 'Content-Type': fetchOpciones.body instanceof Blob ? fetchOpciones.body.type : 'application/json' };
   const token = publica ? null : Sesion.token();
   if (token) cabeceras.Authorization = 'Bearer ' + token;
   let r;
@@ -85,7 +86,8 @@ const PAGINAS_POR_ROL = {
   AGENTE: [['agente.html', 'Solicitudes']],
   RESPONSABLE_RESERVACIONES: [['reservaciones.html', 'Reservaciones']],
   SUPERVISOR: [['agente.html', 'Solicitudes'], ['reservaciones.html', 'Reservaciones']],
-  ADMINISTRADOR: [['admin.html', 'Administración'], ['reservaciones.html', 'Reservaciones']],
+  RESPONSABLE_PROVEEDORES: [['proveedores.html', 'Proveedores y servicios']],
+  ADMINISTRADOR: [['admin.html', 'Administración'], ['reservaciones.html', 'Reservaciones'], ['proveedores.html', 'Proveedores']],
   AUDITOR: [['agente.html', 'Solicitudes'], ['reservaciones.html', 'Reservaciones']]
 };
 
@@ -260,13 +262,20 @@ function normalizar(texto) {
   return String(texto ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 }
 
-// Ilustración local de cada destino (carpeta img/destinos). Si no hay una, se usa la genérica.
-const IMAGEN_DESTINO = { 'cancun': 'cancun', 'los cabos': 'los-cabos', 'cdmx': 'cdmx', 'ciudad de mexico': 'cdmx',
-  'oaxaca': 'oaxaca', 'chihuahua': 'chihuahua' };
+// Ilustración local de cada destino (carpeta img/destinos, una por destino del catálogo). Si no hay, la genérica.
+const IMAGEN_DESTINO = { 'cdmx': 'cdmx', 'ciudad de mexico': 'cdmx', 'cabo san lucas': 'los-cabos', 'machu picchu': 'cusco' };
+const DESTINOS_CON_IMAGEN = new Set(['acapulco','agra','amsterdam','antigua-guatemala','atenas','auckland','bacalar','bali','bangkok','barcelona','berlin','bogota','bora-bora','buenos-aires','cancun','cartagena','cdmx','chicago','chihuahua','ciudad-de-panama','ciudad-del-cabo','cusco','dubai','dublin','el-cairo','el-calafate','estambul','florencia','florianopolis','guadalajara','guanajuato','holbox','huatulco','interlaken','kioto','la-habana','las-vegas','lima','lisboa','londres','los-angeles','los-cabos','madrid','maldivas','marrakech','mazatlan','medellin','merida','miami','monterrey','montreal','nueva-york','oaxaca','orlando','paris','pekin','phuket','praga','puebla','puerto-vallarta','punta-cana','queretaro','rio-de-janeiro','roma','san-cristobal-de-las-casas','san-francisco','san-jose','san-miguel-de-allende','santiago-de-chile','santorini','seul','sidney','singapur','tokio','toronto','tulum','vancouver','venecia','viena']);
 function imagenDestino(destino) {
   const clave = normalizar(destino);
-  const encontrada = Object.keys(IMAGEN_DESTINO).find(k => clave === k || clave.includes(k));
-  return 'img/destinos/' + (encontrada ? IMAGEN_DESTINO[encontrada] : 'generico') + '.svg';
+  const archivo = clave.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (DESTINOS_CON_IMAGEN.has(archivo)) return 'img/destinos/' + archivo + '.svg';
+  const alias = Object.keys(IMAGEN_DESTINO).find(k => clave === k || clave.includes(k));
+  return 'img/destinos/' + (alias ? IMAGEN_DESTINO[alias] : 'generico') + '.svg';
+}
+
+// Foto de un servicio: la que subió el responsable de proveedores o, si no hay, la del destino.
+function imagenServicio(s) {
+  return s.imagen ? API + s.imagen : imagenDestino(s.destino);
 }
 
 // Noches entre dos fechas AAAA-MM-DD (mínimo 1).

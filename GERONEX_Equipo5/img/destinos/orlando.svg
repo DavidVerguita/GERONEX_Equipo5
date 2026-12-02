@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Orlando, Estados Unidos">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M327.3,64.5a27.7,27.7 0 1,0 55.5,0a27.7,27.7 0 1,0 -55.5,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M303.6,57.9q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M192.8,43.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M110,138h180v60h-180z" fill="#2D4059"/>
+  <path d="M110,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M126,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M142,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M158,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M174,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M190,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M206,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M222,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M238,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M254,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M270,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M286,128h9v10h-9z" fill="#2D4059"/>
+  <path d="M100,88h32v110h-32z" fill="#2D4059"/>
+  <path d="M96,88L116,48L136,88z" fill="#EA5455"/>
+  <path d="M270,88h32v110h-32z" fill="#2D4059"/>
+  <path d="M266,88L286,48L306,88z" fill="#EA5455"/>
+  <path d="M182,58h32v140h-32z" fill="#2D4059"/>
+  <path d="M178,58L198,18L218,58z" fill="#EA5455"/>
+  <path d="M186,198v-28q14,-18 28,0v28z" fill="#F9F5EB" opacity="0.45"/>
+</svg>

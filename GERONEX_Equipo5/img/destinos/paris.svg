@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="París, Francia">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M233.3,50.8a20.6,20.6 0 1,0 41.3,0a20.6,20.6 0 1,0 -41.3,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M100.7,52.1q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M278.7,60.6q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M156,198L193,38L207,38L244,198L228,198Q200,152 172,198z" fill="#2D4059"/>
+  <path d="M174,136h52v7h-52z" fill="#2D4059"/>
+  <path d="M184,86h32v6h-32z" fill="#2D4059"/>
+  <path d="M198,16h4v24h-4z" fill="#2D4059"/>
+</svg>

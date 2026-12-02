@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bali, Indonesia. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#2D4059" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#4A6385" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.9" android:pathData="M204,65.6a23.7,23.7 0 1,0 47.4,0a23.7,23.7 0 1,0 -47.4,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M120.9,58.9q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M355,31.4q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#4F9A6A" android:pathData="M0,170q60,-50 120,-20t110,-30 170,20V240H0z"/>
+    <path android:fillColor="#2F7A4D" android:pathData="M0,196q90,-30 200,-8t200,-10V240H0z"/>
+    <path android:fillColor="#1F5E3A" android:pathData="M0,216h400v24h-400z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M155,166h90v34h-90z"/>
+    <path android:fillColor="#1F3B2A" android:pathData="M131,168Q200,150 269,168l-8,6H139z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M165,132h70v34h-70z"/>
+    <path android:fillColor="#1F3B2A" android:pathData="M141,134Q200,116 259,134l-8,6H149z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M175,98h50v34h-50z"/>
+    <path android:fillColor="#1F3B2A" android:pathData="M151,100Q200,82 249,100l-8,6H159z"/>
+    <path android:fillColor="#8E3B2F" android:pathData="M185,64h30v34h-30z"/>
+    <path android:fillColor="#1F3B2A" android:pathData="M161,66Q200,48 239,66l-8,6H169z"/>
+    <path android:fillColor="#1F3B2A" android:pathData="M198.5,10h3v26h-3z"/>
+</vector>

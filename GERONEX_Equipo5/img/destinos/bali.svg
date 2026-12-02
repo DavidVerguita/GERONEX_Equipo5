@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bali, Indonesia">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M204,65.6a23.7,23.7 0 1,0 47.4,0a23.7,23.7 0 1,0 -47.4,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M120.9,58.9q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M355,31.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170q60,-50 120,-20t110,-30 170,20V240H0z" fill="#4f9a6a"/>
+  <path d="M0,196q90,-30 200,-8t200,-10V240H0z" fill="#2f7a4d"/>
+  <path d="M0,216h400v24h-400z" fill="#1f5e3a"/>
+  <path d="M155,166h90v34h-90z" fill="#8e3b2f"/>
+  <path d="M131,168Q200,150 269,168l-8,6H139z" fill="#1f3b2a"/>
+  <path d="M165,132h70v34h-70z" fill="#8e3b2f"/>
+  <path d="M141,134Q200,116 259,134l-8,6H149z" fill="#1f3b2a"/>
+  <path d="M175,98h50v34h-50z" fill="#8e3b2f"/>
+  <path d="M151,100Q200,82 249,100l-8,6H159z" fill="#1f3b2a"/>
+  <path d="M185,64h30v34h-30z" fill="#8e3b2f"/>
+  <path d="M161,66Q200,48 239,66l-8,6H169z" fill="#1f3b2a"/>
+  <path d="M198.5,10h3v26h-3z" fill="#1f3b2a"/>
+</svg>

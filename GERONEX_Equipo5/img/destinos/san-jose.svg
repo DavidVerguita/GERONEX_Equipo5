@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="San José, Costa Rica">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M134.1,57.5a26.5,26.5 0 1,0 53,0a26.5,26.5 0 1,0 -53,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M247.5,33.7q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M336.6,49.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170q60,-50 120,-20t110,-30 170,20V240H0z" fill="#4f9a6a"/>
+  <path d="M0,196q90,-30 200,-8t200,-10V240H0z" fill="#2f7a4d"/>
+  <path d="M0,216h400v24h-400z" fill="#1f5e3a"/>
+  <path d="M50,200L178,80h44L350,200z" fill="#6b5b52"/>
+  <path d="M178,80h44l10,14q-30,8 -64,0z" fill="#4a3d36"/>
+  <path d="M180,60a14,14 0 1,0 28,0a14,14 0 1,0 -28,0z" fill="#d9d9d9" opacity="0.8"/>
+  <path d="M194,40a18,18 0 1,0 36,0a18,18 0 1,0 -36,0z" fill="#e6e6e6" opacity="0.7"/>
+  <path d="M178,18a12,12 0 1,0 24,0a12,12 0 1,0 -24,0z" fill="#eeeeee" opacity="0.6"/>
+</svg>

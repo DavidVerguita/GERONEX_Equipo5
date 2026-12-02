@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El Cairo, Egipto. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#7CC8E8" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#B9E3F2" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#FFF6DC" android:fillAlpha="0.9" android:pathData="M335.1,68.3a23.8,23.8 0 1,0 47.5,0a23.8,23.8 0 1,0 -47.5,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M270.9,45.2q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M44.2,66q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#E9B872" android:pathData="M0,186q80,-40 170,-10t230,-16V240H0z"/>
+    <path android:fillColor="#D89B52" android:pathData="M0,206q110,-30 230,-4t170,-10V240H0z"/>
+    <path android:fillColor="#C7843D" android:pathData="M0,224h400v16h-400z"/>
+    <path android:fillColor="#D9A35B" android:pathData="M30,210L120,90L210,210z"/>
+    <path android:fillColor="#B77F3D" android:pathData="M120,90L210,210L160,210z"/>
+    <path android:fillColor="#D9A35B" android:pathData="M190,210L270,106L350,210z"/>
+    <path android:fillColor="#B77F3D" android:pathData="M270,106L350,210L306,210z"/>
+    <path android:fillColor="#CF9650" android:pathData="M320,210L360,160L400,210z"/>
+</vector>

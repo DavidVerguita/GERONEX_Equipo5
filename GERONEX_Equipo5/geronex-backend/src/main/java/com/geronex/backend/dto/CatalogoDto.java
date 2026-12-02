@@ -20,6 +20,8 @@ public final class CatalogoDto {
             String proveedor,
             BigDecimal precio,
             String unidad,
-            Integer cupoDisponible) {
+            Integer cupoDisponible,
+            /** Ruta de la foto subida (por ejemplo "/servicios/12/imagen?v=1732..."), o null si no tiene. */
+            String imagen) {
     }
 }

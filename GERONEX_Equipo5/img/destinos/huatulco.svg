@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Huatulco, México">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M201.4,66.2a26.9,26.9 0 1,0 53.7,0a26.9,26.9 0 1,0 -53.7,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M69.4,39.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M223.1,30.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M140,184q30,-26 60,-22t60,22z" fill="#5b6f86"/>
+  <path d="M184,166L190,54L210,54L216,166z" fill="#F9F5EB"/>
+  <path d="M185,134L187,114L213,114L215,134z" fill="#EA5455"/>
+  <path d="M188,92L189,74L211,74L212,92z" fill="#EA5455"/>
+  <path d="M188,38h24v16h-24z" fill="#2D4059"/>
+  <path d="M186,38L200,24L214,38z" fill="#EA5455"/>
+  <path d="M194,42h12v9h-12z" fill="#fff2a8"/>
+</svg>

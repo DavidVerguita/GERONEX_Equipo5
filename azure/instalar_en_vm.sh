@@ -9,7 +9,7 @@
 #   - MySQL con la base "geronex" (scripts 01, 03 y 04) y el usuario geronex_app
 #   - El backend (JAR de Spring Boot) como servicio "geronex" en 127.0.0.1:8080
 #   - nginx en el puerto 80: sirve la web y reenvía /api/ al backend
-#   - Cuentas de demo (solo la primera vez): admin, agente1, reserva1, cliente1
+#   - Cuentas de demo (solo la primera vez): admin, agente1, reserva1, proveedor1, cliente1
 # Se puede correr varias veces: la segunda vez solo actualiza el JAR y la web.
 # =====================================================================
 set -euo pipefail
@@ -32,6 +32,13 @@ if [ "$(free -m | awk '/Mem:/ {print $2}')" -lt 2000 ] && ! swapon --show | grep
     echo "Swap de 2 GB creada."
 else
     echo "No hace falta."
+fi
+
+# La agencia trabaja en hora de México: sin esto la VM (UTC) cree que "mañana" ya es "hoy" desde las 6 PM
+if [ "$(timedatectl show -p Timezone --value 2>/dev/null)" != "America/Mexico_City" ]; then
+    sudo timedatectl set-timezone America/Mexico_City
+    sudo systemctl restart mysql 2>/dev/null || true
+    echo "Zona horaria: America/Mexico_City"
 fi
 
 # ---------------------------------------------------------------------
@@ -107,8 +114,12 @@ if ! mysql_admin -N -e "SHOW DATABASES LIKE 'geronex'" | grep -q geronex; then
         mysql_admin < "$DIR/db/$f"
     done
 else
-    echo "La base geronex ya existe: no se toca."
+    echo "La base geronex ya existe: no se borra nada."
 fi
+# Scripts nuevos (seguros de repetir): imagenes de servicios y catalogo mundial
+for f in 06_imagenes_servicio.sql 07_catalogo_mundial.sql; do
+    if [ -f "$DIR/db/$f" ]; then echo "Ejecutando $f"; mysql_admin < "$DIR/db/$f" >/dev/null; fi
+done
 # Mismo permiso que 02_usuario_aplicacion.sql: SELECT, INSERT y UPDATE (sin DELETE)
 mysql_admin -e "CREATE USER IF NOT EXISTS 'geronex_app'@'localhost' IDENTIFIED BY '$CLAVE_DB';
                ALTER USER 'geronex_app'@'localhost' IDENTIFIED BY '$CLAVE_DB';
@@ -163,6 +174,7 @@ server {
         proxy_set_header Host $host;
         proxy_set_header Origin "";        # mismo origen: no hace falta CORS
         proxy_read_timeout 60s;
+        client_max_body_size 5m;          # fotos de servicios (el backend acepta hasta 2 MB)
     }
 
     location / {
@@ -191,9 +203,22 @@ if [ "$(mysql_admin -N -e "SELECT COUNT(*) FROM geronex.usuario")" = 0 ]; then
     TOKEN="$(post -d @"$DIR/semilla/login_admin.json" "$API/auth/login" | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')"
     post -H "Authorization: Bearer $TOKEN" -d @"$DIR/semilla/crear_agente.json" "$API/admin/usuarios" >/dev/null
     post -H "Authorization: Bearer $TOKEN" -d @"$DIR/semilla/crear_responsable.json" "$API/admin/usuarios" >/dev/null
+    post -H "Authorization: Bearer $TOKEN" -d @"$DIR/semilla/crear_proveedores.json" "$API/admin/usuarios" >/dev/null
     mysql_admin -e "SELECT u.nombre_usuario, r.nombre AS rol FROM geronex.usuario u JOIN geronex.rol r ON r.id_rol = u.id_rol"
 else
     echo "Ya existían: no se crean de nuevo."
+    # Cuenta de demo del responsable de proveedores (se agregó después): se crea si falta
+    if [ "$(mysql_admin -N -e "SELECT COUNT(*) FROM geronex.usuario WHERE nombre_usuario='proveedor1'")" = 0 ]; then
+        API=http://127.0.0.1:8080/api
+        post() { curl -s -m 10 -H 'Content-Type: application/json' "$@"; }
+        TOKEN="$(post -d @"$DIR/semilla/login_admin.json" "$API/auth/login" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("token",""))' || true)"
+        if [ -n "$TOKEN" ]; then
+            post -H "Authorization: Bearer $TOKEN" -d @"$DIR/semilla/crear_proveedores.json" "$API/admin/usuarios" >/dev/null
+            echo "Creada la cuenta proveedor1 (responsable de proveedores)."
+        else
+            echo "Aviso: no pude entrar como admin para crear proveedor1; créala desde la web (Administración)."
+        fi
+    fi
 fi
 
 echo

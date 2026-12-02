@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Venecia, Italia. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#5AA9D6" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#A6D5EC" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#FFF6DC" android:fillAlpha="0.9" android:pathData="M220.1,58.9a29.9,29.9 0 1,0 59.9,0a29.9,29.9 0 1,0 -59.9,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M230.4,66.8q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M111.8,62.6q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#1FB5C2" android:pathData="M0,122h400v60h-400z"/>
+    <path android:strokeColor="#BFF0F2" android:strokeWidth="2" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0"/>
+    <path android:fillColor="#F3DFB4" android:pathData="M0,178q100,-20 200,-6t200,-4V240H0z"/>
+    <path android:fillColor="#EAD09A" android:pathData="M0,204q120,-16 240,-4t160,-6V240H0z"/>
+    <path android:fillColor="#2D4059" android:pathData="M150,114h100v70h-100z"/>
+    <path android:fillColor="#2D4059" android:pathData="M150,114L200,84L250,114z"/>
+    <path android:fillColor="#2D4059" android:pathData="M122,64h30v120h-30z"/>
+    <path android:fillColor="#2D4059" android:pathData="M120,64L137,26L154,64z"/>
+    <path android:fillColor="#2D4059" android:pathData="M248,64h30v120h-30z"/>
+    <path android:fillColor="#2D4059" android:pathData="M246,64L263,26L280,64z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.5" android:pathData="M188,184v-26q12,-16 24,0v26z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.45" android:pathData="M191,122a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z"/>
+</vector>

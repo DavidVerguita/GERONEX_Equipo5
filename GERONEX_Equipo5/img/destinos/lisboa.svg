@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lisboa, Portugal">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M124.2,59.1a25.5,25.5 0 1,0 51,0a25.5,25.5 0 1,0 -51,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M187.6,67.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M199,52.4q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M140,198q30,-26 60,-22t60,22z" fill="#5b6f86"/>
+  <path d="M184,180L190,68L210,68L216,180z" fill="#F9F5EB"/>
+  <path d="M185,148L187,128L213,128L215,148z" fill="#EA5455"/>
+  <path d="M188,106L189,88L211,88L212,106z" fill="#EA5455"/>
+  <path d="M188,52h24v16h-24z" fill="#2D4059"/>
+  <path d="M186,52L200,38L214,52z" fill="#EA5455"/>
+  <path d="M194,56h12v9h-12z" fill="#fff2a8"/>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bangkok, Tailandia. Generada junto con img/destinos de la web (misma ilustracion) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="240dp"
+    android:viewportWidth="400" android:viewportHeight="240">
+    <path android:fillColor="#2D4059" android:pathData="M0,0h400v240h-400z"/>
+    <path android:fillColor="#4A6385" android:fillAlpha="0.8" android:pathData="M0,90h400v150h-400z"/>
+    <path android:fillColor="#F9F5EB" android:fillAlpha="0.9" android:pathData="M14.6,46.6a26.8,26.8 0 1,0 53.7,0a26.8,26.8 0 1,0 -53.7,0z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M33.2,65.8q12,-8 24,0q10,-6 20,2"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeAlpha="0.6" android:pathData="M157.9,34.5q12,-8 24,0q10,-6 20,2"/>
+    <path android:fillColor="#9FB4C8" android:fillAlpha="0.7" android:pathData="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z"/>
+    <path android:fillColor="#5B6F86" android:pathData="M0,196h400v44h-400z"/>
+    <path android:fillColor="#46586D" android:pathData="M0,214h400v26h-400z"/>
+    <path android:fillColor="#D4A017" android:pathData="M110,168h180v30h-180z"/>
+    <path android:fillColor="#E6B422" android:pathData="M140,168Q140,98 200,94Q260,98 260,168z"/>
+    <path android:fillColor="#D4A017" android:pathData="M186,98L200,8L214,98z"/>
+    <path android:fillColor="#D4A017" android:pathData="M70,198L80,128L90,198z"/>
+    <path android:fillColor="#D4A017" android:pathData="M310,198L320,128L330,198z"/>
+</vector>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Maldivas, Maldivas">
+  <path d="M0,0h400v240h-400z" fill="#f6b27a"/>
+  <path d="M0,90h400v150h-400z" fill="#fbd9b0" opacity="0.8"/>
+  <path d="M38.3,40.5a24,24 0 1,0 47.9,0a24,24 0 1,0 -47.9,0z" fill="#F07B3F" opacity="0.9"/>
+  <path d="M84,40.5q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M144.7,69.5q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M48,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M88,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M40,110h60v26h-60z" fill="#c49a6c"/>
+  <path d="M32,112L70,84L108,112z" fill="#8a5a2b"/>
+  <path d="M138,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M178,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M130,110h60v26h-60z" fill="#c49a6c"/>
+  <path d="M122,112L160,84L198,112z" fill="#8a5a2b"/>
+  <path d="M228,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M268,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M220,110h60v26h-60z" fill="#c49a6c"/>
+  <path d="M212,112L250,84L288,112z" fill="#8a5a2b"/>
+  <path d="M318,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M358,134h4v50h-4z" fill="#6b4a2b"/>
+  <path d="M310,110h60v26h-60z" fill="#c49a6c"/>
+  <path d="M302,112L340,84L378,112z" fill="#8a5a2b"/>
+  <path d="M0,130h400v4h-400z" fill="#8a5a2b"/>
+</svg>

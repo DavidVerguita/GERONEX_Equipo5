@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Viena, Austria">
+  <path d="M0,0h400v240h-400z" fill="#f6b27a"/>
+  <path d="M0,90h400v150h-400z" fill="#fbd9b0" opacity="0.8"/>
+  <path d="M134.8,41.2a29,29 0 1,0 58,0a29,29 0 1,0 -58,0z" fill="#F07B3F" opacity="0.9"/>
+  <path d="M225.8,48.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M110.7,55q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M190,108a70,70 0 1,0 140,0a70,70 0 1,0 -140,0z" fill="none" stroke="#2D4059" stroke-width="4" stroke-linecap="round"/>
+  <path d="M260,108L330,108" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M324,108a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L320.6,143" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M314.6,143a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L295,168.6" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M289,168.6a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L260,178" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M254,178a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L225,168.6" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M219,168.6a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L199.4,143" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M193.4,143a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L190,108" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M184,108a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L199.4,73" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M193.4,73a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L225,47.4" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M219,47.4a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L260,38" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M254,38a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L295,47.4" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M289,47.4a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M260,108L320.6,73" fill="none" stroke="#2D4059" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M314.6,73a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" fill="#EA5455"/>
+  <path d="M220,198L260,108L300,198L292,198L260,122L228,198z" fill="#2D4059"/>
+  <path d="M40,148h110v50h-110z" fill="#2D4059"/>
+  <path d="M70,148q25,-40 50,0z" fill="#2D4059"/>
+</svg>

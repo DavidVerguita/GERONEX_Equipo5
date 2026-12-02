@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Toronto, Canadá">
+  <path d="M0,0h400v240h-400z" fill="#5aa9d6"/>
+  <path d="M0,90h400v150h-400z" fill="#a6d5ec" opacity="0.8"/>
+  <path d="M297.8,61.4a22.4,22.4 0 1,0 44.9,0a22.4,22.4 0 1,0 -44.9,0z" fill="#fff6dc" opacity="0.9"/>
+  <path d="M81.6,59.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M79.6,40.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M188,198L196,28L204,28L212,198z" fill="#2D4059"/>
+  <path d="M180,78q20,-14 40,0q-20,12 -40,0z" fill="#2D4059"/>
+  <path d="M186,70a14,14 0 1,0 28,0a14,14 0 1,0 -28,0z" fill="#2D4059"/>
+  <path d="M198.5,-12h3v42h-3z" fill="#2D4059"/>
+  <path d="M30,136.9h38.4v61.1h-38.4z" fill="#2D4059" opacity="0.9940000000000001"/>
+  <path d="M34,168.9h30.4v3h-30.4z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M80.7,82.9h3v22h-3z" fill="#2D4059"/>
+  <path d="M75.2,136.9h13.9v3h-13.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M75.2,172.9h13.9v3h-13.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M102.1,90.6h15.7v3h-15.7z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M102.1,126.6h15.7v3h-15.7z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M102.1,162.6h15.7v3h-15.7z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M126.3,31.4h39.9v166.6h-39.9z" fill="#2D4059" opacity="0.965"/>
+  <path d="M130.3,63.4h31.9v3h-31.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M130.3,99.4h31.9v3h-31.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M130.3,135.4h31.9v3h-31.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M130.3,171.4h31.9v3h-31.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M173.5,133h29.6v3h-29.6z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M173.5,169h29.6v3h-29.6z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M213.2,135.1h10.7v3h-10.7z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M213.2,171.1h10.7v3h-10.7z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M236.6,37h23.3v3h-23.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M236.6,73h23.3v3h-23.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M236.6,109h23.3v3h-23.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M236.6,145h23.3v3h-23.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M236.6,181h23.3v3h-23.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M270.6,61.7h26v3h-26z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M270.6,97.7h26v3h-26z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M270.6,133.7h26v3h-26z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M270.6,169.7h26v3h-26z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M308.2,143.2h13.9v3h-13.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M308.2,179.2h13.9v3h-13.9z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M336.3,174.6h20.3v3h-20.3z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M369.6,116.8h13v3h-13z" fill="#F9F5EB" opacity="0.25"/>
+  <path d="M369.6,152.8h13v3h-13z" fill="#F9F5EB" opacity="0.25"/>
+</svg>

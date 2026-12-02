@@ -12,6 +12,8 @@ import jakarta.persistence.Table;
 @Table(name = "proveedor")
 public class Proveedor {
 
+    public static final String ESTATUS_ACTIVO = "ACTIVO";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_proveedor")
@@ -34,4 +36,9 @@ public class Proveedor {
     public String getTelefono() { return telefono; }
     public String getCorreo() { return correo; }
     public String getEstatus() { return estatus; }
+
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+    public void setCorreo(String correo) { this.correo = correo; }
+    public void setEstatus(String estatus) { this.estatus = estatus; }
 }

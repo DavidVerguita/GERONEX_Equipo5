@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartagena, Colombia">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M233.4,43.9a22.1,22.1 0 1,0 44.2,0a22.1,22.1 0 1,0 -44.2,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M331.9,62.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M129.2,38.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M110,124h180v60h-180z" fill="#2D4059"/>
+  <path d="M110,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M126,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M142,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M158,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M174,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M190,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M206,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M222,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M238,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M254,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M270,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M286,114h9v10h-9z" fill="#2D4059"/>
+  <path d="M100,74h32v110h-32z" fill="#2D4059"/>
+  <path d="M96,74L116,34L136,74z" fill="#EA5455"/>
+  <path d="M270,74h32v110h-32z" fill="#2D4059"/>
+  <path d="M266,74L286,34L306,74z" fill="#EA5455"/>
+  <path d="M182,44h32v140h-32z" fill="#2D4059"/>
+  <path d="M178,44L198,4L218,44z" fill="#EA5455"/>
+  <path d="M186,184v-28q14,-18 28,0v28z" fill="#F9F5EB" opacity="0.45"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Puerto Vallarta, México">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M72.1,53.9a26.7,26.7 0 1,0 53.4,0a26.7,26.7 0 1,0 -53.4,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M314.7,40.9q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M40.5,39.1q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,122h400v60h-400z" fill="#1fb5c2"/>
+  <path d="M0,142q25,-6 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" fill="none" stroke="#bff0f2" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,178q100,-20 200,-6t200,-4V240H0z" fill="#f3dfb4"/>
+  <path d="M0,204q120,-16 240,-4t160,-6V240H0z" fill="#ead09a"/>
+  <path d="M77,184Q82,138 94,92L98,94Q87,138 84,184z" fill="#8a5a2b"/>
+  <path d="M96,92q-34,-6 -52,14q26,-4 52,-14z" fill="#1f7a4d"/>
+  <path d="M96,92q-20,-24 -44,-24q24,8 44,24z" fill="#1f7a4d"/>
+  <path d="M96,92q10,-28 38,-30q-20,12 -38,30z" fill="#1f7a4d"/>
+  <path d="M96,92q30,-6 50,14q-26,-6 -50,-14z" fill="#1f7a4d"/>
+  <path d="M277,188Q282,149 294,110L298,112Q287,149 284,188z" fill="#8a5a2b"/>
+  <path d="M296,110q-34,-6 -52,14q26,-4 52,-14z" fill="#1f7a4d"/>
+  <path d="M296,110q-20,-24 -44,-24q24,8 44,24z" fill="#1f7a4d"/>
+  <path d="M296,110q10,-28 38,-30q-20,12 -38,30z" fill="#1f7a4d"/>
+  <path d="M296,110q30,-6 50,14q-26,-6 -50,-14z" fill="#1f7a4d"/>
+  <path d="M327,190Q332,160 344,130L348,132Q337,160 334,190z" fill="#8a5a2b"/>
+  <path d="M346,130q-34,-6 -52,14q26,-4 52,-14z" fill="#2a8f5c"/>
+  <path d="M346,130q-20,-24 -44,-24q24,8 44,24z" fill="#2a8f5c"/>
+  <path d="M346,130q10,-28 38,-30q-20,12 -38,30z" fill="#2a8f5c"/>
+  <path d="M346,130q30,-6 50,14q-26,-6 -50,-14z" fill="#2a8f5c"/>
+</svg>

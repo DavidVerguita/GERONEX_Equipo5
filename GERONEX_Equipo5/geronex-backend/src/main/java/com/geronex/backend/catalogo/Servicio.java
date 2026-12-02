@@ -60,4 +60,13 @@ public class Servicio {
     public BigDecimal getPrecio() { return precio; }
     public String getUnidad() { return unidad; }
     public String getEstatus() { return estatus; }
+
+    public void setCategoria(CategoriaServicio categoria) { this.categoria = categoria; }
+    public void setProveedor(Proveedor proveedor) { this.proveedor = proveedor; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public void setDestino(String destino) { this.destino = destino; }
+    public void setPrecio(BigDecimal precio) { this.precio = precio; }
+    public void setUnidad(String unidad) { this.unidad = unidad; }
+    public void setEstatus(String estatus) { this.estatus = estatus; }
 }

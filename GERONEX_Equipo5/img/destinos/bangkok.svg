@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bangkok, Tailandia">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M14.6,46.6a26.8,26.8 0 1,0 53.7,0a26.8,26.8 0 1,0 -53.7,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M33.2,65.8q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M157.9,34.5q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170l60,-24 70,14 80,-26 90,20 100,-12V240H0z" fill="#9fb4c8" opacity="0.7"/>
+  <path d="M0,196h400v44h-400z" fill="#5b6f86"/>
+  <path d="M0,214h400v26h-400z" fill="#46586d"/>
+  <path d="M110,168h180v30h-180z" fill="#d4a017"/>
+  <path d="M140,168Q140,98 200,94Q260,98 260,168z" fill="#e6b422"/>
+  <path d="M186,98L200,8L214,98z" fill="#d4a017"/>
+  <path d="M70,198L80,128L90,198z" fill="#d4a017"/>
+  <path d="M310,198L320,128L330,198z" fill="#d4a017"/>
+</svg>

@@ -1,0 +1,25 @@
+/* Estilos propios de proveedores.html (los generales están en geronex.css) */
+.dialogo-ancho { max-width:820px; }
+.form-servicio { display:grid; grid-template-columns:220px minmax(0,1fr); gap:1.2rem; margin-top:1rem; }
+.foto-editor { display:flex; flex-direction:column; gap:.6rem; align-items:flex-start; }
+.foto-editor img { width:100%; aspect-ratio:5/3; object-fit:cover; border-radius:4px; border:1px solid var(--borde); background:var(--slate); }
+.fila-servicio { display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:1rem; align-items:center; }
+.fila-servicio img { width:96px; height:64px; object-fit:cover; border-radius:3px; background:var(--slate); }
+.fila-servicio h3 { font-size:1rem; margin:0; }
+.panel.inactivo { opacity:.65; }
+.cupo-barra { width:140px; height:6px; background:#efe9db; border-radius:3px; overflow:hidden; margin-top:.3rem; }
+.cupo-barra span { display:block; height:100%; background:var(--verde); }
+.cupo-barra span.bajo { background:var(--orange); }
+.cupo-barra span.cero { background:var(--coral); }
+.lado { text-align:right; white-space:nowrap; }
+.lado .acciones { justify-content:flex-end; margin-top:.5rem; }
+@media (max-width:720px) {
+    .form-servicio { grid-template-columns:1fr; }
+    .fila-servicio { grid-template-columns:72px minmax(0,1fr); }
+    .fila-servicio img { width:72px; height:52px; }
+    .lado { grid-column:1/-1; text-align:left; }
+    .lado .acciones { justify-content:flex-start; }
+}
+.chips { display:flex; gap:.5rem; flex-wrap:wrap; }
+.chip { border:1px solid var(--borde); background:#fff; color:var(--slate); padding:.45rem .9rem; border-radius:3px; cursor:pointer; font-size:.88rem; }
+.chip.activo { background:var(--navy); color:#fff; border-color:var(--navy); }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mérida, México">
+  <path d="M0,0h400v240h-400z" fill="#2D4059"/>
+  <path d="M0,90h400v150h-400z" fill="#4a6385" opacity="0.8"/>
+  <path d="M119.7,52.6a22.8,22.8 0 1,0 45.6,0a22.8,22.8 0 1,0 -45.6,0z" fill="#F9F5EB" opacity="0.9"/>
+  <path d="M82.9,63.2q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M123.9,55.5q12,-8 24,0q10,-6 20,2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0,170q60,-50 120,-20t110,-30 170,20V240H0z" fill="#4f9a6a"/>
+  <path d="M0,196q90,-30 200,-8t200,-10V240H0z" fill="#2f7a4d"/>
+  <path d="M0,216h400v24h-400z" fill="#1f5e3a"/>
+  <path d="M110,182h180v18h-180z" fill="#1f3b2a"/>
+  <path d="M126,164h148v18h-148z" fill="#1f3b2a" opacity="0.96"/>
+  <path d="M142,146h116v18h-116z" fill="#1f3b2a" opacity="0.92"/>
+  <path d="M158,128h84v18h-84z" fill="#1f3b2a" opacity="0.88"/>
+  <path d="M174,110h52v18h-52z" fill="#1f3b2a" opacity="0.84"/>
+  <path d="M182,88h36v22h-36z" fill="#1f3b2a"/>
+  <path d="M192,110h16v90h-16z" fill="#F9F5EB" opacity="0.35"/>
+</svg>
