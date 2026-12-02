@@ -125,7 +125,8 @@ Las respuestas de solicitud traen sus `cotizaciones[]` con `detalles[]`, y si ha
 ### Actualización del 1 de diciembre (noche antes de la presentación final del 2 dic)
 - Responsable de proveedores: API `/api/gestion/**` (proveedores, servicios, cupo; `PUT /gestion/servicios/{id}/imagen` con la foto como cuerpo) y `GET /api/servicios/{id}/imagen` público. Tabla nueva `imagen_servicio` (db/06). Web `proveedores.html`; Android `ProveedoresActivity` y `ServicioFormActivity`. Cuenta de demo `proveedor1`.
 - Catálogo mundial (db/07, generado con `db/generador_catalogo`): 79 destinos, 908 servicios (ids 1001+), proveedores 101+, ilustraciones `img/destinos/<slug>.svg` y `dest_<slug>.xml`.
-- Android abre en `MainActivity` como invitado; espacio de trabajo por rol (`SolicitudesActivity`, `CotizarActivity`, `ValidarReservacionesActivity`, `AdminActivity` y las de proveedores); servidor editable desde el login (`Config.baseUrl`). **Compilado, no probado en dispositivo.**
+- Android abre en `MainActivity` como invitado; espacio de trabajo por rol (`SolicitudesActivity`, `CotizarActivity`, `ValidarReservacionesActivity`, `AdminActivity` y las de proveedores); servidor editable desde el login (`Config.baseUrl`). **Probado en el teléfono de David (Android 16) el 1 dic**: invitado, agente (bandeja y cotizador), proveedores (subir foto), reservaciones y admin. Se corrigió que el contenido quedara bajo la barra de estado (`BaseActivity.respetarBarras`).
+- VM del compañero (Tomcat) responde en http://158.23.58.95 (web y API con el catálogo; sin `poblar_demo`).
 - Tomcat: `mvn -Ptomcat package` → `geronex.war` (con la web adentro); `subir_a_azure.ps1 -Servidor tomcat`. **No probado en una VM.**
 - VM de Azure en hora de México. Datos de demo con `pruebas/poblar_demo.mjs` (ya corrido en Azure). Guía: `GUIA_PRESENTACION.md`.
 
