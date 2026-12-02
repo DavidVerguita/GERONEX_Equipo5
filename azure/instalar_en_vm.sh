@@ -3,18 +3,23 @@
 # GERONEX - Instala o actualiza todo dentro de la VM Ubuntu de Azure.
 #
 # Lo sube y lo ejecuta subir_a_azure.ps1 (desde la laptop). A mano sería:
-#     bash ~/geronex_subida/instalar_en_vm.sh 20.69.91.86
+#     bash ~/geronex_subida/instalar_en_vm.sh 20.69.91.86           (nginx + JAR)
+#     bash ~/geronex_subida/instalar_en_vm.sh 20.12.34.56 tomcat    (Tomcat 11 + WAR)
 #
 # Qué deja funcionando:
-#   - MySQL con la base "geronex" (scripts 01, 03 y 04) y el usuario geronex_app
-#   - El backend (JAR de Spring Boot) como servicio "geronex" en 127.0.0.1:8080
-#   - nginx en el puerto 80: sirve la web y reenvía /api/ al backend
+#   - MySQL con la base "geronex" (scripts 01, 03, 04, 06 y 07) y el usuario geronex_app
+#   - Modo nginx (VM de David): el backend (JAR) como servicio "geronex" en 127.0.0.1:8080
+#     y nginx en el puerto 80 sirviendo la web y reenviando /api/ al backend
+#   - Modo tomcat (VM del compañero): Tomcat 11 en el puerto 80 con el WAR como ROOT;
+#     el WAR trae la web adentro, así que web y API salen del mismo Tomcat
 #   - Cuentas de demo (solo la primera vez): admin, agente1, reserva1, proveedor1, cliente1
 # Se puede correr varias veces: la segunda vez solo actualiza el JAR y la web.
 # =====================================================================
 set -euo pipefail
 
 IP_PUBLICA="${1:-}"
+MODO="${2:-nginx}"                        # nginx o tomcat
+case "$MODO" in nginx|tomcat) ;; *) echo "ERROR: el segundo parámetro debe ser nginx o tomcat"; exit 1 ;; esac
 DIR="$(cd "$(dirname "$0")" && pwd)"     # carpeta con lo que subió subir_a_azure.ps1
 ENV_FILE=/etc/geronex/geronex.env         # secretos: solo root los puede leer
 WEB=/var/www/geronex
@@ -42,17 +47,22 @@ if [ "$(timedatectl show -p Timezone --value 2>/dev/null)" != "America/Mexico_Ci
 fi
 
 # ---------------------------------------------------------------------
-paso "2/7 Paquetes: Java 21, MySQL, nginx"
+paso "2/7 Paquetes: Java 21, MySQL y $MODO"
 JAVA21=/usr/lib/jvm/java-21-openjdk-amd64/bin/java
 FALTAN=""
 [ -x "$JAVA21" ] || FALTAN="$FALTAN openjdk-21-jre-headless"
 command -v mysql >/dev/null || FALTAN="$FALTAN mysql-server"
-command -v nginx >/dev/null || FALTAN="$FALTAN nginx"
+if [ "$MODO" = nginx ]; then command -v nginx >/dev/null || FALTAN="$FALTAN nginx"; fi
 for p in curl python3 openssl; do command -v $p >/dev/null || FALTAN="$FALTAN $p"; done
 # Apache ocupa el puerto 80 (en esta VM solo mostraba la página por defecto): se detiene, no se desinstala
 if systemctl is-active --quiet apache2; then
     sudo systemctl disable --now apache2
     echo "Apache detenido (el puerto 80 ahora es de nginx). Para regresarlo: sudo systemctl enable --now apache2"
+fi
+# En modo nginx, un Tomcat de una instalación anterior ocuparía el puerto 80
+if [ "$MODO" = nginx ] && systemctl is-active --quiet tomcat; then
+    sudo systemctl disable --now tomcat
+    echo "Tomcat detenido (modo nginx)."
 fi
 if [ -n "$FALTAN" ]; then
     # Si otro repositorio de la VM falla (p. ej. una llave vencida), se sigue con los de Ubuntu
@@ -127,7 +137,8 @@ mysql_admin -e "CREATE USER IF NOT EXISTS 'geronex_app'@'localhost' IDENTIFIED B
                FLUSH PRIVILEGES;"
 
 # ---------------------------------------------------------------------
-paso "5/7 Backend (servicio geronex)"
+if [ "$MODO" = nginx ]; then
+paso "5/7 Backend (JAR como servicio geronex)"
 sudo mkdir -p /opt/geronex
 sudo cp "$DIR/geronex-backend.jar" /opt/geronex/geronex-backend.jar
 sudo tee /etc/systemd/system/geronex.service >/dev/null <<'EOF'
@@ -156,7 +167,71 @@ for i in $(seq 1 90); do
     if [ "$i" = 90 ]; then echo; echo "ERROR: el backend no arrancó. Revisa: sudo journalctl -u geronex -n 80"; exit 1; fi
 done
 
+fi
+
 # ---------------------------------------------------------------------
+if [ "$MODO" = tomcat ]; then
+paso "5/7 Backend (Tomcat 11 con el WAR, puerto 80)"
+# nginx, Apache o el servicio JAR usarían el puerto 80/8080: se detienen (no se desinstalan)
+for otro in nginx apache2 geronex; do
+    if systemctl is-active --quiet "$otro"; then sudo systemctl disable --now "$otro"; echo "Detenido: $otro"; fi
+done
+if [ ! -x /opt/tomcat/bin/catalina.sh ]; then
+    # Spring Boot 4 necesita Tomcat 11 (Ubuntu solo trae Tomcat 10): se baja de Apache y se verifica su SHA-512
+    VERSION="$(curl -fsS https://dlcdn.apache.org/tomcat/tomcat-11/ | grep -o 'v11\.0\.[0-9]*' | sort -uV | tail -1 | cut -c2-)"
+    [ -n "$VERSION" ] || { echo "ERROR: no pude consultar la versión de Tomcat 11 en dlcdn.apache.org"; exit 1; }
+    echo "Descargando Tomcat $VERSION"
+    URL="https://dlcdn.apache.org/tomcat/tomcat-11/v$VERSION/bin/apache-tomcat-$VERSION.tar.gz"
+    (cd /tmp && curl -fsSLO "$URL" && curl -fsSLO "$URL.sha512" && sha512sum -c "apache-tomcat-$VERSION.tar.gz.sha512")
+    sudo mkdir -p /opt/tomcat
+    sudo tar xzf "/tmp/apache-tomcat-$VERSION.tar.gz" -C /opt/tomcat --strip-components=1
+    id tomcat >/dev/null 2>&1 || sudo useradd -r -s /usr/sbin/nologin -d /opt/tomcat tomcat
+    sudo rm -rf /opt/tomcat/webapps/ROOT /opt/tomcat/webapps/docs /opt/tomcat/webapps/examples /opt/tomcat/webapps/manager /opt/tomcat/webapps/host-manager
+    sudo sed -i 's#<Connector port="8080" protocol="HTTP/1.1"#<Connector port="80" protocol="HTTP/1.1"#' /opt/tomcat/conf/server.xml
+    sudo chown -R tomcat:tomcat /opt/tomcat
+fi
+grep -q '<Connector port="80" protocol="HTTP/1.1"' /opt/tomcat/conf/server.xml || { echo "ERROR: Tomcat no quedó en el puerto 80 (revisa /opt/tomcat/conf/server.xml)"; exit 1; }
+sudo tee /etc/systemd/system/tomcat.service >/dev/null <<'UNIDAD'
+[Unit]
+Description=GERONEX en Apache Tomcat 11
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+User=tomcat
+Group=tomcat
+# systemd lee los secretos como root y se los pasa a Tomcat como variables de entorno
+EnvironmentFile=/etc/geronex/geronex.env
+Environment=JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+Environment=CATALINA_HOME=/opt/tomcat
+Environment=CATALINA_BASE=/opt/tomcat
+Environment=CATALINA_OPTS=-Xmx400m
+# Permite usar el puerto 80 sin ser root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStart=/opt/tomcat/bin/catalina.sh run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+UNIDAD
+sudo systemctl daemon-reload
+sudo systemctl enable tomcat >/dev/null 2>&1
+sudo systemctl stop tomcat || true
+sudo rm -rf /opt/tomcat/webapps/ROOT /opt/tomcat/webapps/ROOT.war
+sudo install -o tomcat -g tomcat -m 644 "$DIR/geronex.war" /opt/tomcat/webapps/ROOT.war
+sudo systemctl start tomcat
+echo -n "Esperando a Tomcat (la primera vez descomprime el WAR)"
+for i in $(seq 1 120); do
+    if curl -s -m 2 http://127.0.0.1/api/salud | grep -q '"OK"'; then echo " listo."; break; fi
+    echo -n "."; sleep 2
+    if [ "$i" = 120 ]; then echo; echo "ERROR: el backend no arrancó. Revisa: sudo journalctl -u tomcat -n 80  y  /opt/tomcat/logs"; exit 1; fi
+done
+if sudo ufw status 2>/dev/null | grep -q "Status: active"; then sudo ufw allow 80/tcp; fi
+fi
+
+# ---------------------------------------------------------------------
+if [ "$MODO" = nginx ]; then
 paso "6/7 Web (nginx en el puerto 80)"
 sudo mkdir -p "$WEB"
 sudo rm -rf "${WEB:?}"/*
@@ -190,12 +265,16 @@ sudo systemctl enable --now nginx >/dev/null 2>&1
 sudo systemctl reload nginx
 # Si el firewall de Ubuntu está activo, se abre el 80 (en Azure suele estar apagado)
 if sudo ufw status 2>/dev/null | grep -q "Status: active"; then sudo ufw allow 80/tcp; fi
+else
+paso "6/7 Web: va dentro del WAR (Tomcat la sirve en el puerto 80)"
+fi
 
 # ---------------------------------------------------------------------
 paso "7/7 Cuentas de demo"
+# Con nginx el backend escucha en 8080; con Tomcat en el 80
+if [ "$MODO" = nginx ]; then API=http://127.0.0.1:8080/api; else API=http://127.0.0.1/api; fi
 # Se crean si todavía no hay ninguna cuenta (también si una corrida anterior se interrumpió)
 if [ "$(mysql_admin -N -e "SELECT COUNT(*) FROM geronex.usuario")" = 0 ]; then
-    API=http://127.0.0.1:8080/api
     post() { curl -s -m 10 -H 'Content-Type: application/json' "$@"; }
     post -d @"$DIR/semilla/registro_admin.json" "$API/auth/registro" >/dev/null
     post -d @"$DIR/semilla/registro_cliente.json" "$API/auth/registro" >/dev/null
@@ -209,7 +288,6 @@ else
     echo "Ya existían: no se crean de nuevo."
     # Cuenta de demo del responsable de proveedores (se agregó después): se crea si falta
     if [ "$(mysql_admin -N -e "SELECT COUNT(*) FROM geronex.usuario WHERE nombre_usuario='proveedor1'")" = 0 ]; then
-        API=http://127.0.0.1:8080/api
         post() { curl -s -m 10 -H 'Content-Type: application/json' "$@"; }
         TOKEN="$(post -d @"$DIR/semilla/login_admin.json" "$API/auth/login" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("token",""))' || true)"
         if [ -n "$TOKEN" ]; then
@@ -223,6 +301,6 @@ fi
 
 echo
 echo "====================================================="
-curl -s http://127.0.0.1/api/salud; echo
+curl -s "$API/salud"; echo
 echo "LISTO. Abre en el navegador:  http://${IP_PUBLICA:-<IP pública>}"
 echo "====================================================="

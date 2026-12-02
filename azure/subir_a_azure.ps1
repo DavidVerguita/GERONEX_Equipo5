@@ -3,11 +3,15 @@
 #
 # Uso (PowerShell, desde la carpeta Geronex2):
 #     powershell -ExecutionPolicy Bypass -File azure\subir_a_azure.ps1
+# VM con Tomcat (la del compañero), con su IP, usuario y llave:
+#     powershell -ExecutionPolicy Bypass -File azure\subir_a_azure.ps1 -Servidor tomcat -Ip 20.x.x.x -Usuario azureuser -Llave "C:\ruta\su_llave.pem"
 #
-# Pasos: compila el JAR del backend, junta web + scripts SQL, los copia a la VM
-# con scp y ejecuta instalar_en_vm.sh por ssh. Se puede correr las veces que sea.
+# Pasos: compila el backend (JAR para nginx, WAR para Tomcat), junta web + scripts SQL,
+# los copia a la VM con scp y ejecuta instalar_en_vm.sh por ssh. Se puede correr las veces que sea.
 # =====================================================================
 param(
+    [ValidateSet("nginx", "tomcat")]
+    [string]$Servidor = "nginx",
     [string]$Ip = "20.69.91.86",
     [string]$Usuario = "azureuser",
     [string]$Llave = "D:\A S U S\batiz2\GERONEX\cosas de azure\DavidVerguita_key.pem",
@@ -35,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { throw "No hay conexión SSH. ¿La VM está encendida 
 
 }
 
-Paso "2/5 Compilando el backend (JAR)"
+Paso "2/5 Compilando el backend ($(if ($Servidor -eq "tomcat") { "WAR para Tomcat" } else { "JAR" }))"
 # Se usa el Maven que trae IntelliJ (no hace falta instalar otro)
 $mvn = Get-Item "D:\Program Files\IntelliJ*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd",
                 "C:\Program Files\JetBrains\*\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" -ErrorAction SilentlyContinue |
@@ -47,10 +51,10 @@ $java = @("C:\Program Files\Java\jdk-23") + (Get-Item "D:\Program Files\IntelliJ
 if (-not $java) { throw "No encontré Java 21+ (jdk-23 o el JBR de IntelliJ)." }
 $env:JAVA_HOME = $java
 Push-Location $backend
-& $mvn.FullName -q -DskipTests package
+if ($Servidor -eq "tomcat") { & $mvn.FullName -q -DskipTests -Ptomcat package } else { & $mvn.FullName -q -DskipTests package }
 Pop-Location
 if ($LASTEXITCODE -ne 0) { throw "Falló la compilación del backend." }
-$jar = Get-ChildItem (Join-Path $backend "target") -Filter "geronex-backend-*.jar" | Select-Object -First 1
+$jar = Get-ChildItem (Join-Path $backend "target") -Filter $(if ($Servidor -eq "tomcat") { "geronex.war" } else { "geronex-backend-*.jar" }) | Select-Object -First 1
 
 Paso "3/5 Juntando archivos"
 if (Test-Path $subida) { Remove-Item $subida -Recurse -Force }
@@ -61,7 +65,7 @@ Copy-Item (Join-Path $raiz "db\0*.sql") "$subida\db"
 foreach ($f in "registro_admin", "registro_cliente", "login_admin", "crear_agente", "crear_responsable", "crear_proveedores") {
     Copy-Item "$backend\pruebas\$f.json" "$subida\semilla"
 }
-Copy-Item $jar.FullName "$subida\geronex-backend.jar"
+Copy-Item $jar.FullName $(if ($Servidor -eq "tomcat") { "$subida\geronex.war" } else { "$subida\geronex-backend.jar" })
 Copy-Item "$PSScriptRoot\instalar_en_vm.sh" $subida
 
 if ($SoloPreparar) { Write-Host "Archivos listos en $subida"; exit 0 }
@@ -82,7 +86,7 @@ Remove-Item $archivoClave -Force -ErrorAction SilentlyContinue
 if ($copia -ne 0) { throw "Falló la copia con scp." }
 
 Paso "5/5 Instalando en la VM"
-& ssh @ssh "$Usuario@$Ip" "sed -i 's/\r$//' ~/geronex_subida/instalar_en_vm.sh && bash ~/geronex_subida/instalar_en_vm.sh $Ip"
+& ssh @ssh "$Usuario@$Ip" "sed -i 's/\r$//' ~/geronex_subida/instalar_en_vm.sh && bash ~/geronex_subida/instalar_en_vm.sh $Ip $Servidor"
 if ($LASTEXITCODE -ne 0) { throw "La instalación falló: lee el mensaje de arriba." }
 
 Write-Host "`nListo: abre http://$Ip en el navegador." -ForegroundColor Green
